@@ -1,35 +1,48 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import CreateTaskList from "./components/CreateTaskList";
+import TaskList from "./components/TaskList";
+import './App.css';
 
-function App() {
-  const [count, setCount] = useState(0)
+// Main app component – manages all task lists
+export default function App() {
+  // Holds an array of all the user's task lists
+  const [lists, setLists] = useState([]);
 
+  // Adds a new list created in the CreateTaskList component
+  function handleAddList(newList) {
+    setLists(prev => [...prev, newList]);
+  }
+
+  // Updates a specific list (like when tasks are added or marked done)
+  function handleUpdateList(updatedList) {
+    setLists(prev => prev.map(l => (l.id === updatedList.id ? updatedList : l)));
+  }
+
+  // Deletes a list by its ID
+  function handleDeleteList(listId) {
+    setLists(prev => prev.filter(l => l.id !== listId));
+  }
+
+  // App layout
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="app-container">
+      {/* App header */}
+      <h1 className="header-logo"> 🏁 FinishLine 🏁</h1>
 
-export default App
+      {/* Component to create a new list */}
+      <CreateTaskList onAddList={handleAddList} />
+
+      {/* Displays all lists */}
+      <section className="list-display">
+        {lists.map((list) => (
+          <TaskList
+            key={list.id}
+            list={list}
+            onUpdateList={handleUpdateList}
+            onDeleteList={handleDeleteList}
+          />
+        ))}
+      </section>
+    </div>
+  );
+}
