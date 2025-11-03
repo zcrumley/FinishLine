@@ -1,11 +1,13 @@
 import { useState } from "react";
 import './TaskList.css';
 
+// Each TaskList holds multiple tasks
 export default function TaskList({ list, onUpdateList, onDeleteList }) {
-  const [taskTitle, setTaskTitle] = useState("");
+  const [taskTitle, setTaskTitle] = useState("");  // new task input
   const [taskDate, setTaskDate] = useState(() => new Date().toISOString().split("T")[0]);
   const [priority, setPriority] = useState("Medium");
 
+  // Adds a new task to this list
   function addTask(e) {
     e.preventDefault();
     if (!taskTitle.trim() || !taskDate.trim()) return;
@@ -22,17 +24,22 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     setPriority("Medium");
   }
 
+  // Toggles whether a task is complete
   function toggleComplete(taskId) {
     onUpdateList({
       ...list,
-      tasks: list.tasks.map(t => (t.id === taskId ? { ...t, completed: !t.completed } : t)),
+      tasks: list.tasks.map(t =>
+        (t.id === taskId ? { ...t, completed: !t.completed } : t)
+      ),
     });
   }
 
+  // Deletes a single task
   function deleteTask(taskId) {
     onUpdateList({ ...list, tasks: list.tasks.filter(t => t.id !== taskId) });
   }
 
+  // Deletes the entire list
   function deleteList() {
     const ok = window.confirm(`Delete list "${list.title}"? This cannot be undone.`);
     if (ok) onDeleteList(list.id);
@@ -40,6 +47,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
 
   return (
     <div className="task-list-card">
+      {/* List title and delete button */}
       <header className="task-list-header">
         <div>
           <h3>{list.title}</h3>
@@ -48,6 +56,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
         <button className="delete-button" onClick={deleteList}>Delete List</button>
       </header>
 
+      {/* Form to add a task */}
       <form className="task-add-form" onSubmit={addTask}>
         <input
           type="text"
@@ -68,6 +77,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
         <button type="submit">Add Task</button>
       </form>
 
+      {/* List of all tasks */}
       <ul className="task-list">
         {list.tasks.length === 0 && <li className="empty">No tasks yet.</li>}
         {list.tasks.map((t) => (

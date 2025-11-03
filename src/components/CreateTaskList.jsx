@@ -1,22 +1,28 @@
 import { useState, useEffect, useRef } from "react";
 import './CreateTaskList.css';
 
+// Component: lets the user open a form and create a new list (title + date)
 export default function CreateTaskList({ onAddList }) {
+  // Controls whether the form is visible
   const [showForm, setShowForm] = useState(false);
+  // Controlled inputs for list title and date
   const [title, setTitle] = useState("");
   const [date, setDate] = useState(() => {
     const today = new Date();
     return today.toISOString().split("T")[0];
   });
 
+  // Ref so we can focus the title input when the form opens
   const titleInputRef = useRef(null);
 
+  // Focus title input when form is shown
   useEffect(() => {
     if (showForm && titleInputRef.current) {
       titleInputRef.current.focus();
     }
   }, [showForm]);
 
+  // Allow Escape key to cancel/close the form
   useEffect(() => {
     function handleKeyDown(e) {
       if (e.key === "Escape" && showForm) {
@@ -27,16 +33,19 @@ export default function CreateTaskList({ onAddList }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [showForm]);
 
+  // Open the form UI
   function handleOpenForm() {
     setShowForm(true);
   }
 
+  // Close and reset inputs
   function handleCancel() {
     setShowForm(false);
     setTitle("");
     setDate("");
   }
 
+  // Validate and send the new list up to the parent (App)
   function handleSubmit(e) {
     e.preventDefault();
 
@@ -58,9 +67,11 @@ export default function CreateTaskList({ onAddList }) {
     setShowForm(false);
   }
 
+  // When hidden: show a single button that opens the form
   if (!showForm) {
     return (
       <div className="create-task-list">
+        {/* Accessible button: announces that it opens a dialog form */}
         <button
           type="button"
           className="btn btn-primary"
@@ -74,6 +85,7 @@ export default function CreateTaskList({ onAddList }) {
     );
   }
 
+  // When visible: show the form for creating a new list
   return (
     <form
       className="create-task-list form-card"
