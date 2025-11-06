@@ -1,7 +1,9 @@
 import { useState } from "react";
 import CreateTaskList from "./components/CreateTaskList";
 import TaskList from "./components/TaskList";
+import Login from "./components/Login"
 import './App.css';
+
 
 // Main app component – manages all task lists
 export default function App() {
@@ -28,6 +30,7 @@ export default function App() {
     <div className="app-container">
       {/* App header */}
       <h1 className="header-logo"> 🏁 FinishLine 🏁</h1>
+      <Login/>
 
       {/* Component to create a new list */}
       <CreateTaskList onAddList={handleAddList} />
