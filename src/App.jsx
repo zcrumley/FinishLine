@@ -2,6 +2,8 @@ import { useState } from "react";
 import CreateTaskList from "./components/CreateTaskList";
 import TaskList from "./components/TaskList";
 import './App.css';
+import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+import '../node_modules/bootstrap-icons/font/bootstrap-icons.css';
 
 // Main app component – manages all task lists
 export default function App() {
