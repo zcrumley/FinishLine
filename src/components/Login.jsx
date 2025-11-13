@@ -1,56 +1,54 @@
 import {useState} from "react";
-export default function Login(){
-    const [username, setUserName] = useState("");
-    const [ password, setPassword] = useState("");
-    const [message, setMessage] = useState("");
-    const handleSubmit = (e) =>{
-        e.preventDefault();
-        console.log("Username:", username);
-        console.log("Password:", password);
-        
-        
-        const mockUsers = {
-        userRaymond : "raymond",
-        passwordRaymond : "password",
-        userZach : "zachary",
-        passwordZach : "password",
-        userNuchari : "nuchari",
-        passwordNuchari : "password"
+import "./Login.css";
+
+export default function Login({ onLogin }) {
+  const [username, setUserName] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+
+    // simplified user logins
+    // if time permits we can add a create user name and password and store them hashed in an array
+
+    const mockUsers = {
+      raymond: "password",
+      zachary: "password",
+      nuchari: "password",
     };
-    if (username === mockUsers.userRaymond && password === mockUsers.passwordRaymond){
-        setMessage ("Welcome")
-    }
-    else{
-        setMessage ("No Good!!!!!!")
-    }
-    if (username === mockUsers.userZach && password === mockUsers.passwordZach){
-        setMessage ("Welcome")
-    }
-    else{
-        setMessage ("No Good!!!!!!")
-    }
-    if (username === mockUsers.userNuchari && password === mockUsers.passwordNuchari){
-        setMessage ("Welcome")
-    }
-    else{
-        setMessage ("No Good!!!!!!")
-    }
-    }
 
-    return(
-        <>
-            <form className = "login-page" onSubmit = {handleSubmit}>
-                <h2>Login :D</h2>
-                <label htmlfor ="username"> UserName:</label>
-                <input value = {username}  onChange={(e) => setUserName(e.target.value)} type = "text" name = "username" placeholder ="UserName" id="username"></input>
-                <label htmlfor = "password">Password:</label>
-                <input value ={password} onChange={(e) => setPassword(e.target.value)} type ="password" name = "password" placeholder = "Password" id="password"></input>
-                <button className="login-button" type = "submit">Login </button>
-                <p>{message}</p>
+    if (mockUsers[username] === password) {
+      setMessage("Welcome!");
+      onLogin(); // sets status to logged in
+    } else {
+      setMessage("Invalid username or password");  //feel free to adjust the message 
+    }
+  };
 
-            </form>
+  return (
+    <form className="login-page" onSubmit={handleSubmit}>
+      <h2>Login</h2>
 
+      <label htmlFor="username">Username:</label>
+      <input
+        value={username}
+        onChange={(e) => setUserName(e.target.value)}
+        type="text"
+        id="username"
+      />
 
-        </>
-    )
+      <label htmlFor="password">Password:</label>
+      <input
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        type="password"
+        id="password"
+      />
+
+      <button type="submit">Login</button>
+      <p>{message}</p>
+    </form>
+  );
 }
