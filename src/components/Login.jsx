@@ -14,7 +14,7 @@ export default function Login(){
                 <input value = {username}  onChange={(e) => setUserName(e.target.value)} type = "text" name = "username" placeholder ="UserName" id="username"></input>
                 <label htmlfor = "password">Password:</label>
                 <input value ={password} onChange={(e) => setPassword(e.target.value)} type ="password" name = "password" placeholder = "Password" id="password"></input>
-                <button>Login </button>
+                <button className="login-button">Login </button>
 
             </form>
 
