@@ -1,6 +1,9 @@
 import { useState } from "react";
 import CreateTaskList from "./components/CreateTaskList";
 import TaskList from "./components/TaskList";
+import './App.css';
+import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
+import '../node_modules/bootstrap-icons/font/bootstrap-icons.css';
 import Login from "./components/Login";
 import "./App.css";
 

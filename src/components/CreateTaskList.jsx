@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import './CreateTaskList.css';
+import * as BsIcons from "react-icons/bs";
+// import * as IoIcons from "react-icons/io5";
 
 // Component: lets the user open a form and create a new list (title + date)
 export default function CreateTaskList({ onAddList }) {
@@ -72,15 +74,10 @@ export default function CreateTaskList({ onAddList }) {
     return (
       <div className="create-task-list">
         {/* Accessible button: announces that it opens a dialog form */}
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={handleOpenForm}
-          aria-haspopup="dialog"
-          aria-expanded="false"
-        >
-          + Add List
+        <button className="btn btn-primary" onClick={handleOpenForm}>
+          <BsIcons.BsFillPlusCircleFill className="text-white me-1" />Add List
         </button>
+
       </div>
     );
   }
@@ -93,10 +90,10 @@ export default function CreateTaskList({ onAddList }) {
       role="dialog"
       aria-label="Create New List"
     >
-      <h2>Create New To-Do List</h2>
+      <h2 className="text-white">Create New To-Do List</h2>
 
       <div className="form-group">
-        <label htmlFor="listTitle">List Title  </label>
+        <label className="text-white" htmlFor="listTitle">List Title  </label>
         <input
           id="listTitle"
           ref={titleInputRef}
@@ -108,7 +105,7 @@ export default function CreateTaskList({ onAddList }) {
       </div>
 
       <div className="form-group">
-        <label htmlFor="listDate">Date  </label>
+        <label className="text-white" htmlFor="listDate">Date  </label>
         <input
           id="listDate"
           type="date"
@@ -118,10 +115,10 @@ export default function CreateTaskList({ onAddList }) {
       </div>
 
       <div className="form-actions">
-        <button type="submit" className="add-list-button">
+        <button type="submit" className="btn btn-primary m-2">
           Add
         </button>
-        <button type="button" className="cancel-list-button" onClick={handleCancel}>
+        <button type="button" className="btn btn-danger" onClick={handleCancel}>
           Cancel
         </button>
       </div>
