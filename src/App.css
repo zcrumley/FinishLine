@@ -1,3 +1,21 @@
+body {
+  background-color: hsla(0, 0%, 0%, 0.90);
+  margin: 0;
+  padding: 0px;
+}
+
+.app-container {
+  background-color: hsla(0, 1%, 25%, 0.9);
+  margin: 0;
+  padding: 0px;
+}
+
+.header-container {
+  background-color: hsl(0, 0%, 83%);
+  margin: 0;
+  padding: 0px;
+}
+
 .app {
   min-height: 100%;
   display: grid;
@@ -12,12 +30,28 @@
   box-shadow: var(--shadow-1);
 }
 
+.sidebar-container {
+  position: relative;
+  z-index: 2000;   /* <-- fixes invisible hamburger */
+}
+
+.header-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px; /* enough room for h1 & overlay */
+  overflow: visible;
+  margin: 0;
+}
+
 .header-logo {
   padding: 1.25rem 1rem;
   border-bottom: 1px solid var(--border);
   font-size: 5em;
   text-align: center;
-
+  z-index: 1; /* below overlay but above background */
+  margin: 0;
 }
 
 .page-title {

@@ -1,60 +1,85 @@
 import { useState } from "react";
-import CreateTaskList from "./components/CreateTaskList";
-import TaskList from "./components/TaskList";
-import './App.css';
-import '../node_modules/bootstrap/dist/css/bootstrap.min.css';
-import '../node_modules/bootstrap-icons/font/bootstrap-icons.css';
-import Login from "./components/Login";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import SideBar from "./components/SideBar";
+import HomePage from "./pages/HomePage";
+import AllListsPage from "./pages/AllListsPage";
+import TaskListPage from "./pages/TaskListPage";
+
 import "./App.css";
+import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
+import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
 
-// Main app component – manages all task lists
 export default function App() {
-  // Holds an array of all the user's task lists
   const [lists, setLists] = useState([]);
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // By default the user is not logged in
 
-  // Adds a new list created in the CreateTaskList component
   function handleAddList(newList) {
-    setLists((prev) => [...prev, newList]);
+    setLists(prev => [...prev, newList]);
   }
 
-  // Updates a specific list (like when tasks are added or marked done)
   function handleUpdateList(updatedList) {
-    setLists((prev) =>
-      prev.map((l) => (l.id === updatedList.id ? updatedList : l))
+    setLists(prev =>
+      prev.map(list => (list.id === updatedList.id ? updatedList : list))
     );
   }
 
-  // Deletes a list by its ID
   function handleDeleteList(listId) {
-    setLists((prev) => prev.filter((l) => l.id !== listId));
-  }
-
-  if (!isLoggedIn) {
-    return (
-      <div className="app-container">
-        <h1 className="header-logo">🏁 FinishLine 🏁</h1>
-        <Login onLogin={() => setIsLoggedIn(true)} />
-      </div>
-    );
+    setLists(prev => prev.filter(list => list.id !== listId));
   }
 
   return (
-    <div className="app-container">
-      <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+    <Router>
+      <div className="app-container">
 
-      <CreateTaskList onAddList={handleAddList} />
+        {/* HEADER */}
+        <header className="header-container">
+          <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+        </header>
 
-      <section className="list-display">
-        {lists.map((list) => (
-          <TaskList
-            key={list.id}
-            list={list}
-            onUpdateList={handleUpdateList}
-            onDeleteList={handleDeleteList}
-          />
-        ))}
-      </section>
-    </div>
+        {/* SLIDE-OUT SIDEBAR */}
+        <SideBar lists={lists} />
+
+        {/* MAIN CONTENT AREA */}
+        <main className="p-3">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  lists={lists}
+                  onAddList={handleAddList}
+                  onUpdateList={handleUpdateList}
+                  onDeleteList={handleDeleteList}
+                />
+              }
+            />
+
+            <Route
+              path="/lists"
+              element={
+                <AllListsPage
+                  lists={lists}
+                  onAddList={handleAddList}
+                  onUpdateList={handleUpdateList}
+                  onDeleteList={handleDeleteList}
+                />
+              }
+            />
+
+            <Route
+              path="/lists/:listId"
+              element={
+                <TaskListPage
+                  lists={lists}
+                  onAddList={handleAddList}
+                  onUpdateList={handleUpdateList}
+                  onDeleteList={handleDeleteList}
+                />
+              }
+            />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
