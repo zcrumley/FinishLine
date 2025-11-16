@@ -31,11 +31,15 @@ export default function SideBar({ lists }) {
     <>
       {/* HAMBURGER ICON */}
       <div className="sidebar">
-        {!sideBar && (
+        {/* {!sideBar && (
           <button className="menu-bars" onClick={toggleSidebar}>
             <FaBars color="black" />
           </button>
-        )}
+        )} */}
+          <button className={!sideBar ? "menu-bars active" : "menu-bars"} onClick={toggleSidebar}>
+            <FaBars color="black" />
+          </button>
+
       </div>
 
       {/* SLIDE-OUT MENU */}
@@ -44,7 +48,7 @@ export default function SideBar({ lists }) {
 
           {/* CLOSE ARROW */}
           <li className="navbar-toggle">
-            <button className="menu-bars" onClick={toggleSidebar}>
+            <button className="menu-bars active" onClick={toggleSidebar}>
               <FaArrowLeft />
             </button>
           </li>

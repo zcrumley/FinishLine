@@ -1,17 +1,18 @@
 body {
-  background-color: hsla(0, 0%, 0%, 0.90);
   margin: 0;
   padding: 0px;
 }
 
 .app-container {
-  background-color: hsla(0, 1%, 25%, 0.9);
+  color: #fefaec;
+  background-color: #222831;
   margin: 0;
   padding: 0px;
+  padding-bottom: 8px;
 }
 
 .header-container {
-  background-color: hsl(0, 0%, 83%);
+  background-color: 222831;
   margin: 0;
   padding: 0px;
 }
