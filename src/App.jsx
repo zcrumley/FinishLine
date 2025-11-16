@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import SideBar from "./components/SideBar";
 import HomePage from "./pages/HomePage";
 import AllListsPage from "./pages/AllListsPage";
 import TaskListPage from "./pages/TaskListPage";
+
+import Login from "./components/Login";
 
 import "./App.css";
 import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
@@ -12,21 +14,41 @@ import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
 
 export default function App() {
   const [lists, setLists] = useState([]);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   function handleAddList(newList) {
-    setLists(prev => [...prev, newList]);
+    setLists((prev) => [...prev, newList]);
   }
 
   function handleUpdateList(updatedList) {
-    setLists(prev =>
-      prev.map(list => (list.id === updatedList.id ? updatedList : list))
+    setLists((prev) =>
+      prev.map((list) =>
+        list.id === updatedList.id ? updatedList : list
+      )
     );
   }
 
   function handleDeleteList(listId) {
-    setLists(prev => prev.filter(list => list.id !== listId));
+    setLists((prev) => prev.filter((list) => list.id !== listId));
   }
 
+  // -----------------------------
+  // LOGIN SCREEN
+  // -----------------------------
+  if (!isLoggedIn) {
+    return (
+      <div className="app-container">
+        <header className="header-container">
+          <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+        </header>
+        <Login onLogin={() => setIsLoggedIn(true)} />
+      </div>
+    );
+  }
+
+  // -----------------------------
+  // MAIN APP (AFTER LOGIN)
+  // -----------------------------
   return (
     <Router>
       <div className="app-container">
@@ -36,12 +58,14 @@ export default function App() {
           <h1 className="header-logo">🏁 FinishLine 🏁</h1>
         </header>
 
-        {/* SLIDE-OUT SIDEBAR */}
+        {/* SIDEBAR */}
         <SideBar lists={lists} />
 
-        {/* MAIN CONTENT AREA */}
+        {/* MAIN CONTENT */}
         <main className="p-3">
           <Routes>
+
+            {/* ROUTES -------------------- */}
             <Route
               path="/"
               element={
@@ -77,6 +101,10 @@ export default function App() {
                 />
               }
             />
+
+            {/* Redirect anything unknown back home */}
+            <Route path="*" element={<Navigate to="/" />} />
+
           </Routes>
         </main>
       </div>

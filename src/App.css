@@ -47,7 +47,6 @@ body {
 
 .header-logo {
   padding: 1.25rem 1rem;
-  border-bottom: 1px solid var(--border);
   font-size: 5em;
   text-align: center;
   z-index: 1; /* below overlay but above background */

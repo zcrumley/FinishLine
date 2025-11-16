@@ -52,8 +52,8 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
       {/* List title and delete button */}
       <header className="task-list-header">
         <div>
-          <h3 class="text-white">{list.title}</h3>
-          <p class="text-white">Date: {list.date}</p>
+          <h3 className="text-white">{list.title}</h3>
+          <p className="text-white">Date: {list.date}</p>
         </div>
         <button className="btn btn-danger" onClick={deleteList}>
           <BsIcons.BsTrash className="text-dark me-1" />
