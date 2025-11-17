@@ -1,0 +1,109 @@
+/* HAMBURGER AREA */
+.sidebar {
+  padding: 0px;
+  display: flex;
+  align-items: center;
+  z-index: 2000;
+  background-color: #393e46;
+  position: relative;
+}
+
+/* Hamburger button appearance */
+.menu-bars {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: black;
+  visibility: hidden;
+  transition: 350ms;
+}
+.menu-bars.active {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: black;
+  visibility: visible;
+}
+
+/* SLIDE-OUT MENU */
+.nav-menu {
+  background-color: hsl(217, 10%,15%);
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 120px; /* UNDER YOUR HEADER */
+  left: -100%; /* HIDDEN */
+  transition: 850ms;
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+}
+
+.nav-menu.active {
+  left: 0; /* SLIDES IN */
+  transition: 350ms;
+}
+
+/* Close arrow bar */
+.navbar-toggle {
+  background-color:#f8b500;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+}
+
+/* Menu item list */
+.nav-menu-items {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+}
+
+/* Wrapper for each item */
+.nav-text {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  margin: 10px;
+}
+
+/* Link Styling */
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 16px;
+  height: 100%;
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.sidebar-link:hover {
+  background-color: rgb(255, 0, 21);
+  color: black;
+}
+
+/* Button inside sidebar */
+.sidebar-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  color: #f7f7f7;
+  text-align: left;
+  padding-left: 16px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+}
+
+.sidebar-btn:hover {
+  background-color: #f7f7f7;
+  color: black;
+}
