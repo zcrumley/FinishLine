@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { FaBars, FaArrowLeft, FaListUl, FaPlus } from "react-icons/fa";
+import { FaPenToSquare } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import "./SideBar.css";
 
@@ -37,7 +38,7 @@ export default function SideBar({ lists }) {
           </button>
         )} */}
           <button className={!sideBar ? "menu-bars active" : "menu-bars"} onClick={toggleSidebar}>
-            <FaBars color="black" />
+            <FaBars color="white" />
           </button>
 
       </div>
@@ -64,7 +65,7 @@ export default function SideBar({ lists }) {
           {/* ALL LISTS */}
           <li className="nav-text">
             <button className="sidebar-btn" onClick={goToAllLists}>
-              <FaListUl className="me-2" />
+              <FaPenToSquare className="me-2" />
               All Lists
             </button>
           </li>
@@ -76,7 +77,7 @@ export default function SideBar({ lists }) {
                 className="sidebar-btn"
                 onClick={e => goToList(e, list.id)}
               >
-                <FaListUl className="me-2" />
+                <FaPenToSquare className="me-2" />
                 {list.title}
               </button>
             </li>
