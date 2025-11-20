@@ -146,8 +146,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           <option>High</option>
         </select>
         <button className="btn btn-primary" type="submit">
-          <BsIcons.BsFillPlusCircleFill className="text-white me-1" />
-          Add Task
+          <BsIcons.BsFillPlusCircleFill className="text-white me-1" />Add Task
         </button>
       </form>
 

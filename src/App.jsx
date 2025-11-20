@@ -2,6 +2,8 @@ import { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import SideBar from "./components/SideBar";
+import FinishLineLogo from "./components/FinishLineLogo";
+import SiteFooter from "./components/SiteFooter";
 import HomePage from "./pages/HomePage";
 import AllListsPage from "./pages/AllListsPage";
 import TaskListPage from "./pages/TaskListPage";
@@ -39,9 +41,12 @@ export default function App() {
     return (
       <div className="app-container">
         <header className="header-container">
-          <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+          <FinishLineLogo />        
         </header>
         <Login onLogin={() => setIsLoggedIn(true)} />
+
+        {/* FOOTER ON LOGIN PAGE */}
+        <SiteFooter />
       </div>
     );
   }
@@ -55,14 +60,14 @@ export default function App() {
 
         {/* HEADER */}
         <header className="header-container">
-          <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+          <FinishLineLogo />
         </header>
 
         {/* SIDEBAR */}
         <SideBar lists={lists} />
 
         {/* MAIN CONTENT */}
-        <main className="p-3">
+        <main className="main-content">
           <Routes>
 
             {/* ROUTES -------------------- */}
@@ -107,6 +112,9 @@ export default function App() {
 
           </Routes>
         </main>
+
+        {/* FOOTER */}
+        <SiteFooter />
       </div>
     </Router>
   );
