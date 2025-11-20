@@ -5,16 +5,20 @@ import * as BsIcons from "react-icons/bs";
 
 // Each TaskList holds multiple tasks
 export default function TaskList({ list, onUpdateList, onDeleteList }) {
-  // new task input
+  // New task input state
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDate, setTaskDate] = useState(
     () => new Date().toISOString().split("T")[0]
   );
   const [priority, setPriority] = useState("Medium");
 
-  // Sort option for this list
+  // Sort state for this list
   // "default" | "priorityLowHigh" | "priorityHighLow" | "dueDateAsc" | "dueDateDesc"
   const [sortOption, setSortOption] = useState("default");
+
+  // Filter state for this list
+  // "all" | "low" | "medium" | "high"
+  const [filterOption, setFilterOption] = useState("all");
 
   // Priority mappings for different sort directions
   const priorityRankLowFirst = {
@@ -75,7 +79,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     if (ok) onDeleteList(list.id);
   }
 
-  // ---- SORTING LOGIC ----
+  // ---- SORTING HELPERS ----
 
   const compareByPriorityLowHigh = (a, b) =>
     priorityRankLowFirst[a.priority] - priorityRankLowFirst[b.priority];
@@ -108,8 +112,19 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
   // Make a sorted copy for display only (do NOT mutate props)
   const sortedTasks =
     sortOption === "default"
-      ? [...list.tasks] // no sorting, just a copy for safety
+      ? [...list.tasks] // no sorting, just a copy
       : [...list.tasks].sort(compareTasks);
+
+  // ---- FILTERING STEP ----
+  const visibleTasks = sortedTasks.filter((task) => {
+    if (filterOption === "all") return true;
+
+    if (filterOption === "low") return task.priority === "Low";
+    if (filterOption === "medium") return task.priority === "Medium";
+    if (filterOption === "high") return task.priority === "High";
+
+    return true; // fallback
+  });
 
   return (
     <div className="task-list-card">
@@ -146,37 +161,59 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           <option>High</option>
         </select>
         <button className="btn btn-primary" type="submit">
-          <BsIcons.BsFillPlusCircleFill className="text-white me-1" />Add Task
+          <BsIcons.BsFillPlusCircleFill className="text-white me-1" />
+          Add Task
         </button>
       </form>
 
-      {/* Sort controls */}
-      <div className="task-sort mb-2">
-        <label
-          className="text-white me-2"
-          htmlFor={`sort-${list.id}`}
-        >
-          Sort by:
-        </label>
-        <select
-          id={`sort-${list.id}`}
-          value={sortOption}
-          onChange={(e) => setSortOption(e.target.value)}
-        >
-          <option value="default">Default </option>
-          <option value="priorityLowHigh">Priority (Low → High)</option>
-          <option value="priorityHighLow">Priority (High → Low)</option>
-          <option value="dueDateAsc">Due date (Ascending)</option>
-          <option value="dueDateDesc">Due date (Descending)</option>
-        </select>
+      {/* Sort + Filter controls */}
+      <div className="task-controls mb-2">
+        <div className="task-sort">
+          <label
+            className="text-white me-2"
+            htmlFor={`sort-${list.id}`}
+          >
+            Sort by:
+          </label>
+          <select
+            id={`sort-${list.id}`}
+            value={sortOption}
+            onChange={(e) => setSortOption(e.target.value)}
+          >
+            <option value="default">Default (created order)</option>
+            <option value="priorityLowHigh">Priority (Low → High)</option>
+            <option value="priorityHighLow">Priority (High → Low)</option>
+            <option value="dueDateAsc">Due date (Ascending)</option>
+            <option value="dueDateDesc">Due date (Descending)</option>
+          </select>
+        </div>
+
+        <div className="task-filter">
+          <label
+            className="text-white me-2"
+            htmlFor={`filter-${list.id}`}
+          >
+            Filter:
+          </label>
+          <select
+            id={`filter-${list.id}`}
+            value={filterOption}
+            onChange={(e) => setFilterOption(e.target.value)}
+          >
+            <option value="all">All priorities</option>
+            <option value="low">Low only</option>
+            <option value="medium">Medium only</option>
+            <option value="high">High only</option>
+          </select>
+        </div>
       </div>
 
-      {/* List of all tasks */}
+      {/* List of all tasks (after sort + filter) */}
       <ul className="task-list">
-        {sortedTasks.length === 0 && (
-          <li className="empty">No tasks yet.</li>
+        {visibleTasks.length === 0 && (
+          <li className="empty">No tasks match this filter.</li>
         )}
-        {sortedTasks.map((t) => (
+        {visibleTasks.map((t) => (
           <TaskItem
             key={t.id}
             task={t}
