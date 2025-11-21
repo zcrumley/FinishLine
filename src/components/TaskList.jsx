@@ -3,6 +3,18 @@ import "./TaskList.css";
 import TaskItem from "./TaskItem";
 import * as BsIcons from "react-icons/bs";
 
+// Helper: format YYYY-MM-DD → MM/DD/YYYY for display
+function formatMMDDYYYY(dateString) {
+  if (!dateString) return "";
+  const d = new Date(dateString);
+  if (Number.isNaN(d.getTime())) return dateString;
+
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  const year = d.getFullYear();
+  return `${month}/${day}/${year}`;
+}
+
 // Each TaskList holds multiple tasks
 export default function TaskList({ list, onUpdateList, onDeleteList }) {
   // New task input state
@@ -16,9 +28,13 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
   // "default" | "priorityLowHigh" | "priorityHighLow" | "dueDateAsc" | "dueDateDesc"
   const [sortOption, setSortOption] = useState("default");
 
-  // Filter state for this list
+  // Priority filter state
   // "all" | "low" | "medium" | "high"
   const [filterOption, setFilterOption] = useState("all");
+
+  // Date filter state
+  // "any" | "past" | "today" | "upcoming"
+  const [dateFilter, setDateFilter] = useState("any");
 
   // Priority mappings for different sort directions
   const priorityRankLowFirst = {
@@ -115,15 +131,29 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
       ? [...list.tasks] // no sorting, just a copy
       : [...list.tasks].sort(compareTasks);
 
-  // ---- FILTERING STEP ----
+  // ---- FILTERING STEP: PRIORITY + DATE ----
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0); // normalize to midnight
+
   const visibleTasks = sortedTasks.filter((task) => {
-    if (filterOption === "all") return true;
+    // Priority filter
+    if (filterOption === "low" && task.priority !== "Low") return false;
+    if (filterOption === "medium" && task.priority !== "Medium") return false;
+    if (filterOption === "high" && task.priority !== "High") return false;
 
-    if (filterOption === "low") return task.priority === "Low";
-    if (filterOption === "medium") return task.priority === "Medium";
-    if (filterOption === "high") return task.priority === "High";
+    // Date filter
+    if (dateFilter !== "any") {
+      const taskDateObj = new Date(task.date);
+      taskDateObj.setHours(0, 0, 0, 0);
 
-    return true; // fallback
+      if (dateFilter === "past" && !(taskDateObj < today)) return false;
+      if (dateFilter === "today" && taskDateObj.getTime() !== today.getTime())
+        return false;
+      if (dateFilter === "upcoming" && !(taskDateObj > today)) return false;
+    }
+
+    return true; // passes all filters
   });
 
   return (
@@ -132,7 +162,9 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
       <header className="task-list-header">
         <div>
           <h3 className="text-white">{list.title}</h3>
-          <p className="text-white">Date: {list.date}</p>
+          <p className="text-white">
+           {formatMMDDYYYY(list.date)}
+          </p>
         </div>
         <button className="btn btn-danger" onClick={deleteList}>
           <BsIcons.BsTrash className="text-dark me-1" />
@@ -168,6 +200,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
 
       {/* Sort + Filter controls */}
       <div className="task-controls mb-2">
+        {/* Sort dropdown */}
         <div className="task-sort">
           <label
             className="text-white me-2"
@@ -188,30 +221,51 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           </select>
         </div>
 
+        {/* Priority filter */}
         <div className="task-filter">
           <label
             className="text-white me-2"
             htmlFor={`filter-${list.id}`}
           >
-            Filter:
+            Priority Filter:
           </label>
           <select
             id={`filter-${list.id}`}
             value={filterOption}
             onChange={(e) => setFilterOption(e.target.value)}
           >
-            <option value="all">All priorities</option>
+            <option value="all">All</option>
             <option value="low">Low only</option>
             <option value="medium">Medium only</option>
             <option value="high">High only</option>
           </select>
         </div>
+
+        {/* Date filter */}
+        <div className="task-filter">
+          <label
+            className="text-white me-2"
+            htmlFor={`date-filter-${list.id}`}
+          >
+            Due Date Filter:
+          </label>
+          <select
+            id={`date-filter-${list.id}`}
+            value={dateFilter}
+            onChange={(e) => setDateFilter(e.target.value)}
+          >
+            <option value="any">Any</option>
+            <option value="past">Past due</option>
+            <option value="today">Today</option>
+            <option value="upcoming">Upcoming</option>
+          </select>
+        </div>
       </div>
 
-      {/* List of all tasks (after sort + filter) */}
+      {/* List of all tasks (after sort + filters) */}
       <ul className="task-list">
         {visibleTasks.length === 0 && (
-          <li className="empty">No tasks match this filter.</li>
+          <li className="empty">No tasks match these filters.</li>
         )}
         {visibleTasks.map((t) => (
           <TaskItem
