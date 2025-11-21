@@ -7,6 +7,7 @@ import AllListsPage from "./pages/AllListsPage";
 import TaskListPage from "./pages/TaskListPage";
 
 import Login from "./components/Login";
+import Logout from "./components/Logout";
 
 import "./App.css";
 import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
@@ -57,6 +58,7 @@ export default function App() {
         <header className="header-container">
           <h1 className="header-logo">🏁 FinishLine 🏁</h1>
         </header>
+        {/* <LogOut></LogOut> */}
 
         {/* SIDEBAR */}
         <SideBar lists={lists} />
@@ -77,6 +79,11 @@ export default function App() {
                 />
               }
             />
+            <Route
+  path="/logout"
+  element={<Logout onLogout={() => setIsLoggedIn(false)} />}
+/>
+
 
             <Route
               path="/lists"
