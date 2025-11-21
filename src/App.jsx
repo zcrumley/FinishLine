@@ -1,58 +1,113 @@
 import { useState } from "react";
-import CreateTaskList from "./components/CreateTaskList";
-import TaskList from "./components/TaskList";
-import Login from "./components/Login"
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
+import SideBar from "./components/SideBar";
+import HomePage from "./pages/HomePage";
+import AllListsPage from "./pages/AllListsPage";
+import TaskListPage from "./pages/TaskListPage";
 
+import Login from "./components/Login";
 
-// Main app component – manages all task lists
+import "./App.css";
+import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
+import "../node_modules/bootstrap-icons/font/bootstrap-icons.css";
+
 export default function App() {
-  // Holds an array of all the user's task lists
   const [lists, setLists] = useState([]);
-  
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  // Adds a new list created in the CreateTaskList component
   function handleAddList(newList) {
-    setLists(prev => [...prev, newList]);
+    setLists((prev) => [...prev, newList]);
   }
 
-  // Updates a specific list (like when tasks are added or marked done)
   function handleUpdateList(updatedList) {
-    setLists(prev => prev.map(l => (l.id === updatedList.id ? updatedList : l)));
+    setLists((prev) =>
+      prev.map((list) =>
+        list.id === updatedList.id ? updatedList : list
+      )
+    );
   }
 
-  // Deletes a list by its ID
   function handleDeleteList(listId) {
-    setLists(prev => prev.filter(l => l.id !== listId));
+    setLists((prev) => prev.filter((list) => list.id !== listId));
   }
-  
 
+  // -----------------------------
+  // LOGIN SCREEN
+  // -----------------------------
+  if (!isLoggedIn) {
+    return (
+      <div className="app-container">
+        <header className="header-container">
+          <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+        </header>
+        <Login onLogin={() => setIsLoggedIn(true)} />
+      </div>
+    );
+  }
 
-  // App layout
+  // -----------------------------
+  // MAIN APP (AFTER LOGIN)
+  // -----------------------------
   return (
-    <div className="app-container">
-      {/* App header */}
-      <h1 className="header-logo"> 🏁 FinishLine 🏁</h1>
-      <Login/>
-   
-  
+    <Router>
+      <div className="app-container">
 
-      {/* Component to create a new list */}
-      <CreateTaskList onAddList={handleAddList} />
+        {/* HEADER */}
+        <header className="header-container">
+          <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+        </header>
 
-      {/* Displays all lists */}
-      <section className="list-display">
-        {lists.map((list) => (
-          <TaskList
-            key={list.id}
-            list={list}
-            onUpdateList={handleUpdateList}
-            onDeleteList={handleDeleteList}
-          />
-        ))}
-      </section>
-    </div>
+        {/* SIDEBAR */}
+        <SideBar lists={lists} />
+
+        {/* MAIN CONTENT */}
+        <main className="p-3">
+          <Routes>
+
+            {/* ROUTES -------------------- */}
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  lists={lists}
+                  onAddList={handleAddList}
+                  onUpdateList={handleUpdateList}
+                  onDeleteList={handleDeleteList}
+                />
+              }
+            />
+
+            <Route
+              path="/lists"
+              element={
+                <AllListsPage
+                  lists={lists}
+                  onAddList={handleAddList}
+                  onUpdateList={handleUpdateList}
+                  onDeleteList={handleDeleteList}
+                />
+              }
+            />
+
+            <Route
+              path="/lists/:listId"
+              element={
+                <TaskListPage
+                  lists={lists}
+                  onAddList={handleAddList}
+                  onUpdateList={handleUpdateList}
+                  onDeleteList={handleDeleteList}
+                />
+              }
+            />
+
+            {/* Redirect anything unknown back home */}
+            <Route path="*" element={<Navigate to="/" />} />
+
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
-  
 }

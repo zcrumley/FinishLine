@@ -1,5 +1,7 @@
 import { useState } from "react";
 import './TaskList.css';
+import TaskItem from './TaskItem';
+import * as BsIcons from "react-icons/bs";
 
 // Each TaskList holds multiple tasks
 export default function TaskList({ list, onUpdateList, onDeleteList }) {
@@ -50,10 +52,12 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
       {/* List title and delete button */}
       <header className="task-list-header">
         <div>
-          <h3>{list.title}</h3>
-          <p>Date: {list.date}</p>
+          <h3 className="text-white">{list.title}</h3>
+          <p className="text-white">Date: {list.date}</p>
         </div>
-        <button className="delete-button" onClick={deleteList}>Delete List</button>
+        <button className="btn btn-danger" onClick={deleteList}>
+          <BsIcons.BsTrash className="text-dark me-1" />
+        </button>
       </header>
 
       {/* Form to add a task */}
@@ -74,28 +78,39 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           <option>Medium</option>
           <option>High</option>
         </select>
-        <button type="submit">Add Task</button>
+        <button className="btn btn-primary" type="submit">
+          <BsIcons.BsFillPlusCircleFill className="text-white me-1" />Add List
+        </button>
+        
       </form>
 
       {/* List of all tasks */}
       <ul className="task-list">
         {list.tasks.length === 0 && <li className="empty">No tasks yet.</li>}
         {list.tasks.map((t) => (
-          <li key={t.id} className={`task-item ${t.completed ? "done" : ""}`}>
-            <label className="task-main">
-              <input
-                type="checkbox"
-                checked={t.completed}
-                onChange={() => toggleComplete(t.id)}
-              />
-              <span className="task-title">{t.title}</span>
-            </label>
-            <div className="task-meta">
-              <span className={`priority ${t.priority.toLowerCase()}`}>{t.priority}</span>
-              <span className="date">{t.date}</span>
-              <button className="delete-button" onClick={() => deleteTask(t.id)}>Delete</button>
-            </div>
-          </li>
+          // <li key={t.id} className={`task-item ${t.completed ? "done" : ""}`}>
+          //   <label className="task-main">
+          //     <input
+          //       type="checkbox"
+          //       checked={t.completed}
+          //       onChange={() => toggleComplete(t.id)}
+          //     />
+          //     <span className="task-title">{t.title}</span>
+          //   </label>
+          //   <div className="task-meta">
+          //     <span className={`priority ${t.priority.toLowerCase()}`}>{t.priority}</span>
+          //     <span className="date">{t.date}</span>
+          //     <button className="delete-button" onClick={() => deleteTask(t.id)}>Delete</button>
+          //   </div>
+          // </li>
+
+          //Create a TaskItem component and use it here.
+          <TaskItem
+            key={t.id}
+            task={t}
+            onToggle={() => toggleComplete(t.id)}
+            onDelete={() => deleteTask(t.id)}
+          />
         ))}
       </ul>
     </div>

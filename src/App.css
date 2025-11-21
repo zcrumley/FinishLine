@@ -1,3 +1,16 @@
+body {
+  margin: 0;
+  padding: 0px;
+}
+
+.app-container {
+  color: #fefaec;
+  background-color: #222831;
+  margin: 0;
+  padding: 0px;
+  padding-bottom: 8px;
+}
+
 .app {
   min-height: 100%;
   display: grid;
@@ -12,12 +25,28 @@
   box-shadow: var(--shadow-1);
 }
 
+.sidebar-container {
+  position: relative;
+  z-index: 2000;   /* <-- fixes invisible hamburger */
+}
+
+.header-container {
+  background-color: #222831;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px; /* enough room for h1 & overlay */
+  overflow: visible;
+  margin: 0;
+}
+
 .header-logo {
   padding: 1.25rem 1rem;
-  border-bottom: 1px solid var(--border);
   font-size: 5em;
   text-align: center;
-
+  z-index: 1; /* below overlay but above background */
+  margin: 0;
 }
 
 .page-title {
@@ -35,3 +64,9 @@
   gap: 1rem;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 }
+
+/* MAIN CONTENT */
+.p-3 {
+  margin: 0px 100px;
+}
+
