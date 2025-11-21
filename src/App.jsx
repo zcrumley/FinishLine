@@ -58,7 +58,7 @@ export default function App() {
         <header className="header-container">
           <h1 className="header-logo">🏁 FinishLine 🏁</h1>
         </header>
-        {/* <LogOut></LogOut> */}
+        
 
         {/* SIDEBAR */}
         <SideBar lists={lists} />

@@ -27,6 +27,7 @@ export default function SideBar({ lists }) {
     navigate(`/lists/${id}`);
     setSideBar(false);
   }
+  
 
   return (
     <>
