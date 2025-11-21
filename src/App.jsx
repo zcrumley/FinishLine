@@ -79,10 +79,9 @@ export default function App() {
                 />
               }
             />
-            <Route
-  path="/logout"
-  element={<Logout onLogout={() => setIsLoggedIn(false)} />}
-/>
+            <Route path="/logout" 
+            element={<Logout onLogout={() => setIsLoggedIn(false)} />}
+            />
 
 
             <Route
