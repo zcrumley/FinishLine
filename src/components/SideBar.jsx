@@ -86,7 +86,8 @@ export default function SideBar({ lists }) {
               <li className="nav-text">
                 <button
                   className="sidebar-btn logout-btn"
-                    onClick={() => navigate("/logout")}>
+                  onClick={() => {toggleSidebar(); 
+                  navigate("/logout")}}>
                     <FaArrowLeft className="me-2" />Logout</button>
               </li>                
    
