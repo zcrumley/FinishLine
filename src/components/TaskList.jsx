@@ -163,7 +163,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
         <div>
           <h3 className="text-white">{list.title}</h3>
           <p className="text-white">
-            Date: {formatMMDDYYYY(list.date)}
+           {formatMMDDYYYY(list.date)}
           </p>
         </div>
         <button className="btn btn-danger" onClick={deleteList}>
