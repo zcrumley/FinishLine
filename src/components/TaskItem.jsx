@@ -1,6 +1,18 @@
-import React, { useState } from "react";
+import React from "react";
 import "./TaskList.css"; // Reuse your existing styles (or make a TaskItem.css later)
 import * as BsIcons from "react-icons/bs";
+
+// Helper: format YYYY-MM-DD → MM/DD/YYYY for display
+function formatMMDDYYYY(dateString) {
+  if (!dateString) return "";
+  const d = new Date(dateString);
+  if (Number.isNaN(d.getTime())) return dateString;
+
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  const year = d.getFullYear();
+  return `${month}/${day}/${year}`;
+}
 
 /**
  * TaskItem Component
@@ -32,18 +44,11 @@ export default function TaskItem({ task, onToggle, onDelete }) {
           {task.priority}
         </span>
         <span className={`date ${isOverdue ? "overdue" : ""}`}>
-          {task.date}
+          {formatMMDDYYYY(task.date)}
         </span>
-        {/* <button
-          className="btn btn-danger mx-auto d-block"
-          onClick={() => onDelete(task.id)}
-          title="Delete this task"
-        >
-          <i className="bi bi-trash me-1 text-dark"></i>
-        </button> */}
         <button className="btn btn-danger" onClick={() => onDelete(task.id)}>
           <BsIcons.BsTrash className="text-dark me-1" />
-        </button>      
+        </button>
       </div>
     </li>
   );
