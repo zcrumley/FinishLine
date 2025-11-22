@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./TaskList.css";
 import TaskItem from "./TaskItem";
 import * as BsIcons from "react-icons/bs";
+import * as MdIcons from "react-icons/md";
 
 // Helper: format YYYY-MM-DD → MM/DD/YYYY for display
 function formatMMDDYYYY(dateString) {
@@ -35,6 +36,11 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
   // Date filter state
   // "any" | "past" | "today" | "upcoming"
   const [dateFilter, setDateFilter] = useState("any");
+
+  // Editing state for this list
+  const [isEditing, setIsEditing] = useState(false);
+  const [editTitle, setEditTitle] = useState(list.title);
+  const [editDate, setEditDate] = useState(list.date);
 
   // Priority mappings for different sort directions
   const priorityRankLowFirst = {
@@ -77,6 +83,28 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
         t.id === taskId ? { ...t, completed: !t.completed } : t
       ),
     });
+  }
+
+  // Edits a single task
+  function startEdit() {
+    setEditTitle(list.title);
+    setEditDate(list.date);
+    setIsEditing(true);
+  }
+
+  function saveEdit() {
+    const updated = {
+      ...list,
+      title: editTitle.trim(),
+      date: editDate,
+    };
+
+    onUpdateList(updated);
+    setIsEditing(false);
+  }
+
+  function cancelEdit() {
+    setIsEditing(false);
   }
 
   // Deletes a single task
@@ -160,15 +188,54 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     <div className="task-list-card">
       {/* List title and delete button */}
       <header className="task-list-header">
-        <div>
-          <h3 className="text-white">{list.title}</h3>
-          <p className="text-white">
-           {formatMMDDYYYY(list.date)}
-          </p>
-        </div>
-        <button className="btn btn-danger" onClick={deleteList}>
-          <BsIcons.BsTrash className="text-dark me-1" />
-        </button>
+        {!isEditing ? (
+          <>
+            {/* Normal view mode */}
+            <div>
+              <h3 className="text-white">{list.title}</h3>
+              <p className="text-white">{formatMMDDYYYY(list.date)}</p>
+            </div>
+
+            <div style={{ display: "flex", gap: "0.5rem" }}>
+              <button className="btn btn-warning" onClick={startEdit}>
+                <MdIcons.MdEdit className="text-dark me-1" />
+              </button>
+
+              <button className="btn btn-danger" onClick={deleteList}>
+                <BsIcons.BsTrash className="text-dark me-1" />
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            {/* EDIT MODE */}
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              <input
+                type="text"
+                value={editTitle}
+                onChange={(e) => setEditTitle(e.target.value)}
+                className="form-control"
+                placeholder="List Title"
+              />
+
+              <input
+                type="date"
+                value={editDate}
+                onChange={(e) => setEditDate(e.target.value)}
+                className="form-control"
+              />
+            </div>
+
+            <div style={{ display: "flex", gap: "0.5rem" }}>
+              <button className="btn btn-primary" onClick={saveEdit}>
+                Save
+              </button>
+              <button className="btn btn-secondary" onClick={cancelEdit}>
+                Cancel
+              </button>
+            </div>
+          </>
+        )}
       </header>
 
       {/* Form to add a task */}
