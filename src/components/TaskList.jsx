@@ -340,6 +340,14 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
             task={t}
             onToggle={() => toggleComplete(t.id)}
             onDelete={() => deleteTask(t.id)}
+            onUpdate={(updatedTask) => {
+              onUpdateList({
+                ...list,
+                tasks: list.tasks.map(x =>
+                  x.id === updatedTask.id ? updatedTask : x
+                )
+              });
+            }}
           />
         ))}
       </ul>
