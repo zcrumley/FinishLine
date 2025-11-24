@@ -41,7 +41,13 @@ export default function SideBar({ lists }) {
           <button className={!sideBar ? "menu-bars active" : "menu-bars"} onClick={toggleSidebar}>
             <FaBars color="white" />
           </button>
-
+          {/* LOGOUT BUTTON */}
+              <li className="nav-text">
+                <button
+                  className="sidebar-btn logout-btn"
+                  onClick={() => navigate("/logout")}>
+                    Logout</button>
+              </li>                
       </div>
 
       {/* SLIDE-OUT MENU */}
@@ -83,14 +89,7 @@ export default function SideBar({ lists }) {
               </button>
             </li>
           ))}
-            {/* LOGOUT BUTTON */}
-              <li className="nav-text">
-                <button
-                  className="sidebar-btn logout-btn"
-                  onClick={() => {toggleSidebar(); 
-                  navigate("/logout")}}>
-                    <FaArrowLeft className="me-2" />Logout</button>
-              </li>                
+            
    
 
         </ul>
