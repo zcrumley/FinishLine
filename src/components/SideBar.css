@@ -29,18 +29,33 @@
 }
 
 /* SLIDE-OUT MENU */
+/* .nav-menu {
+  background-color: hsl(217, 10%,15%);
+  width: 250px;
+  height: 100vh;
+  position: fixed;
+  top: 120px; 
+  left: -100%; 
+  transition: 850ms;
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+} */
+
 .nav-menu {
   background-color: hsl(217, 10%,15%);
   width: 250px;
   height: 100vh;
   position: fixed;
   top: 120px; /* UNDER YOUR HEADER */
-  left: -100%; /* HIDDEN */
+  left: -100%;
   transition: 850ms;
   z-index: 3000;
   display: flex;
-  justify-content: center;
+  flex-direction: column;    /* <-- FIX */
+  align-items: stretch;      /* <-- FIX */
 }
+
 
 .nav-menu.active {
   box-shadow: 0 -2px 6px rgba(0,0,0,0.4);
@@ -58,11 +73,42 @@
   align-items: center;
 }
 
-/* Menu item list */
+/* --- STATIC TOP AREA (not scrollable) --- */
+.nav-static {
+  width: 100%;
+  background-color: hsl(217, 10%, 15%);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.nav-static-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- STATIC TOP AREA (not scrollable) --- */
+.nav-static {
+  width: 100%;
+  background-color: hsl(217, 10%, 15%);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.nav-static-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- SCROLLABLE DYNAMIC LIST AREA ONLY --- */
 .nav-menu-items {
   width: 100%;
+  height: calc(100vh - 351px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 10px;
   list-style: none;
-  padding: 0;
+  margin: 0;
+  padding-left: 0;
 }
 
 /* Wrapper for each item */
@@ -108,4 +154,25 @@
 .sidebar-btn:hover {
   background-color: #f7f7f7;
   color: black;
+}
+
+/* Chrome, Edge, Safari */
+.nav-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.nav-scroll::-webkit-scrollbar-track {
+  background: hsl(217, 10%, 15%); /* your sidebar bg */
+}
+
+.nav-scroll::-webkit-scrollbar-thumb {
+  background-color: #f8b500; /* <-- your custom color */
+  border-radius: 10px;
+  border: 2px solid hsl(217, 10%, 15%);
+}
+
+/* Firefox */
+.nav-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #f8b500 hsl(217, 10%, 15%);
 }

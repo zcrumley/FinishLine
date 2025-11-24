@@ -84,6 +84,17 @@
 
 }
 
+/* Edit list button */
+.btn-warning {
+  background-color: #f8b500;
+  border-color: #f8b500;
+  color: black;
+}
+.btn-warning:hover {
+  background-color: #d99a00;
+  border-color: #d99a00;
+}
+
 .task-sort {
   display: flex;
   align-items: center;
