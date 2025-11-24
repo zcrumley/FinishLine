@@ -4,7 +4,7 @@ import { FaPenToSquare } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import "./SideBar.css";
 
-export default function SideBar({ lists }) {
+export default function SideBar({ lists, onLogout }) {
   const [sideBar, setSideBar] = useState(false);
   const navigate = useNavigate();
 
@@ -27,21 +27,17 @@ export default function SideBar({ lists }) {
     navigate(`/lists/${id}`);
     setSideBar(false);
   }
-  
 
   return (
     <>
       {/* HAMBURGER ICON */}
       <div className="sidebar">
-        {/* {!sideBar && (
-          <button className="menu-bars" onClick={toggleSidebar}>
-            <FaBars color="black" />
-          </button>
-        )} */}
-          <button className={!sideBar ? "menu-bars active" : "menu-bars"} onClick={toggleSidebar}>
-            <FaBars color="white" />
-          </button>
-
+        <button
+          className={!sideBar ? "menu-bars active" : "menu-bars"}
+          onClick={toggleSidebar}
+        >
+          <FaBars color="white" />
+        </button>
       </div>
 
       {/* SLIDE-OUT MENU */}
@@ -83,15 +79,22 @@ export default function SideBar({ lists }) {
               </button>
             </li>
           ))}
-            {/* LOGOUT BUTTON */}
-              <li className="nav-text">
-                <button
-                  className="sidebar-btn logout-btn"
-                  onClick={() => {toggleSidebar(); 
-                  navigate("/logout")}}>
-                    <FaArrowLeft className="me-2" />Logout</button>
-              </li>                
-   
+
+          {/* LOGOUT BUTTON */}
+          <li className="nav-text">
+            <button
+              className="sidebar-btn logout-btn"
+              onClick={() => {
+                if (onLogout) {
+                  onLogout();      // sets isLoggedIn to false in App
+                }
+                toggleSidebar();     // closes the sidebar
+              }}
+            >
+              <FaArrowLeft className="me-2" />
+              Logout
+            </button>
+          </li>
 
         </ul>
       </nav>
