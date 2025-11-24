@@ -9,6 +9,7 @@ import AllListsPage from "./pages/AllListsPage";
 import TaskListPage from "./pages/TaskListPage";
 
 import Login from "./components/Login";
+// import Logout from "./components/Logout"; // no longer needed
 
 import "./App.css";
 import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
@@ -34,6 +35,14 @@ export default function App() {
     setLists((prev) => prev.filter((list) => list.id !== listId));
   }
 
+  function handleLogin() {
+    setIsLoggedIn(true);
+  }
+
+  function handleLogout() {
+    setIsLoggedIn(false);
+  }
+
   // -----------------------------
   // LOGIN SCREEN
   // -----------------------------
@@ -41,9 +50,10 @@ export default function App() {
     return (
       <div className="app-container">
         <header className="header-container">
-          <FinishLineLogo />        
+          <FinishLineLogo />
         </header>
-        <Login onLogin={() => setIsLoggedIn(true)} />
+
+        <Login onLogin={handleLogin} />
 
         {/* FOOTER ON LOGIN PAGE */}
         <SiteFooter />
@@ -64,13 +74,13 @@ export default function App() {
         </header>
 
         {/* SIDEBAR */}
-        <SideBar lists={lists} />
+        <SideBar lists={lists} onLogout={handleLogout} />
 
         {/* MAIN CONTENT */}
         <main className="main-content">
           <Routes>
 
-            {/* ROUTES -------------------- */}
+            {/* HOME / ADD LIST */}
             <Route
               path="/"
               element={
@@ -83,6 +93,7 @@ export default function App() {
               }
             />
 
+            {/* ALL LISTS */}
             <Route
               path="/lists"
               element={
@@ -95,6 +106,7 @@ export default function App() {
               }
             />
 
+            {/* SINGLE LIST */}
             <Route
               path="/lists/:listId"
               element={

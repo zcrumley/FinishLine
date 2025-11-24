@@ -30,7 +30,7 @@ body {
   --shadow-1: 0 1px 2px rgba(0,0,0,.25);
 }
 
-@media (prefers-color-scheme: light) {
+/*@media (prefers-color-scheme: light) {
   :root {
     --bg: #ffffff;
     --surface: #f7f7f8;
@@ -39,7 +39,7 @@ body {
     --muted: #6b7280;
     --border: #e5e7eb;
   }
-}
+} /*
 
 /* ===== Globals ===== */
 a { color: var(--primary); text-decoration: none; }
