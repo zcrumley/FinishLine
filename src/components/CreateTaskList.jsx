@@ -1,7 +1,13 @@
 import { useState, useEffect, useRef } from "react";
-import './CreateTaskList.css';
+import "./CreateTaskList.css";
 import * as BsIcons from "react-icons/bs";
 // import * as IoIcons from "react-icons/io5";
+
+// Helper to get today's date in YYYY-MM-DD format
+function getToday() {
+  const today = new Date();
+  return today.toISOString().split("T")[0];
+}
 
 // Component: lets the user open a form and create a new list (title + date)
 export default function CreateTaskList({ onAddList }) {
@@ -9,10 +15,7 @@ export default function CreateTaskList({ onAddList }) {
   const [showForm, setShowForm] = useState(false);
   // Controlled inputs for list title and date
   const [title, setTitle] = useState("");
-  const [date, setDate] = useState(() => {
-    const today = new Date();
-    return today.toISOString().split("T")[0];
-  });
+  const [date, setDate] = useState(() => getToday());
 
   // Ref so we can focus the title input when the form opens
   const titleInputRef = useRef(null);
@@ -38,13 +41,15 @@ export default function CreateTaskList({ onAddList }) {
   // Open the form UI
   function handleOpenForm() {
     setShowForm(true);
+    // Make sure date is set when opening the form
+    setDate((prev) => prev || getToday());
   }
 
   // Close and reset inputs
   function handleCancel() {
     setShowForm(false);
     setTitle("");
-    setDate("");
+    setDate(getToday()); // reset to today's date instead of ""
   }
 
   // Validate and send the new list up to the parent (App)
@@ -64,8 +69,10 @@ export default function CreateTaskList({ onAddList }) {
     };
 
     onAddList(newList);
+
+    // Reset for next time
     setTitle("");
-    setDate("");
+    setDate(getToday()); // reset to today's date instead of ""
     setShowForm(false);
   }
 
@@ -75,9 +82,9 @@ export default function CreateTaskList({ onAddList }) {
       <div className="create-task-list">
         {/* Accessible button: announces that it opens a dialog form */}
         <button className="btn btn-primary" onClick={handleOpenForm}>
-          <BsIcons.BsFillPlusCircleFill className="text-white me-1" />Add List
+          <BsIcons.BsFillPlusCircleFill className="text-white me-1" />
+          Add List
         </button>
-
       </div>
     );
   }
@@ -93,7 +100,9 @@ export default function CreateTaskList({ onAddList }) {
       <h2 className="text-white">Create New To-Do List</h2>
 
       <div className="form-group">
-        <label className="text-white" htmlFor="listTitle">List Title  </label>
+        <label className="text-white" htmlFor="listTitle">
+          List Title{" "}
+        </label>
         <input
           id="listTitle"
           ref={titleInputRef}
@@ -105,7 +114,9 @@ export default function CreateTaskList({ onAddList }) {
       </div>
 
       <div className="form-group">
-        <label className="text-white" htmlFor="listDate">Date  </label>
+        <label className="text-white" htmlFor="listDate">
+          Date{" "}
+        </label>
         <input
           id="listDate"
           type="date"
@@ -118,7 +129,11 @@ export default function CreateTaskList({ onAddList }) {
         <button type="submit" className="btn btn-primary m-2">
           Add
         </button>
-        <button type="button" className="btn btn-danger" onClick={handleCancel}>
+        <button
+          type="button"
+          className="btn btn-danger"
+          onClick={handleCancel}
+        >
           Cancel
         </button>
       </div>

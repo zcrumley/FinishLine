@@ -2,12 +2,14 @@ import { useState } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 
 import SideBar from "./components/SideBar";
+import FinishLineLogo from "./components/FinishLineLogo";
+import SiteFooter from "./components/SiteFooter";
 import HomePage from "./pages/HomePage";
 import AllListsPage from "./pages/AllListsPage";
 import TaskListPage from "./pages/TaskListPage";
 
 import Login from "./components/Login";
-import Logout from "./components/Logout";
+// import Logout from "./components/Logout"; // no longer needed
 
 import "./App.css";
 import "../node_modules/bootstrap/dist/css/bootstrap.min.css";
@@ -33,6 +35,14 @@ export default function App() {
     setLists((prev) => prev.filter((list) => list.id !== listId));
   }
 
+  function handleLogin() {
+    setIsLoggedIn(true);
+  }
+
+  function handleLogout() {
+    setIsLoggedIn(false);
+  }
+
   // -----------------------------
   // LOGIN SCREEN
   // -----------------------------
@@ -40,9 +50,13 @@ export default function App() {
     return (
       <div className="app-container">
         <header className="header-container">
-          <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+          <FinishLineLogo />
         </header>
-        <Login onLogin={() => setIsLoggedIn(true)} />
+
+        <Login onLogin={handleLogin} />
+
+        {/* FOOTER ON LOGIN PAGE */}
+        <SiteFooter />
       </div>
     );
   }
@@ -56,18 +70,17 @@ export default function App() {
 
         {/* HEADER */}
         <header className="header-container">
-          <h1 className="header-logo">🏁 FinishLine 🏁</h1>
+          <FinishLineLogo />
         </header>
-        
 
         {/* SIDEBAR */}
-        <SideBar lists={lists} />
+        <SideBar lists={lists} onLogout={handleLogout} />
 
         {/* MAIN CONTENT */}
-        <main className="p-3">
+        <main className="main-content">
           <Routes>
 
-            {/* ROUTES -------------------- */}
+            {/* HOME / ADD LIST */}
             <Route
               path="/"
               element={
@@ -79,11 +92,8 @@ export default function App() {
                 />
               }
             />
-            <Route path="/logout" 
-            element={<Logout onLogout={() => setIsLoggedIn(false)} />}
-            />
 
-
+            {/* ALL LISTS */}
             <Route
               path="/lists"
               element={
@@ -96,6 +106,7 @@ export default function App() {
               }
             />
 
+            {/* SINGLE LIST */}
             <Route
               path="/lists/:listId"
               element={
@@ -113,10 +124,10 @@ export default function App() {
 
           </Routes>
         </main>
+
+        {/* FOOTER */}
+        <SiteFooter />
       </div>
     </Router>
   );
-  
-
-
 }
