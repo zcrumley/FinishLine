@@ -1,6 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import "./TaskList.css"; // Reuse your existing styles (or make a TaskItem.css later)
 import * as BsIcons from "react-icons/bs";
+import * as MdIcons from "react-icons/md";
 
 // Helper: format YYYY-MM-DD → MM/DD/YYYY for display
 function formatMMDDYYYY(dateString) {
@@ -25,31 +26,115 @@ function formatMMDDYYYY(dateString) {
  *  - onToggle: function(taskId) – toggles completion
  *  - onDelete: function(taskId) – deletes this task
  */
-export default function TaskItem({ task, onToggle, onDelete }) {
+export default function TaskItem({ task, onToggle, onDelete, onUpdate }) {
   // Determine if the task is overdue
   const isOverdue = !task.completed && new Date(task.date) < new Date();
 
+  // Editing state for this task
+  const [isEditing, setIsEditing] = useState(false);
+  const [editTitle, setEditTitle] = useState(task.title);
+  const [editDate, setEditDate] = useState(task.date);
+  const [editPriority, setEditPriority] = useState(task.priority);
+
+  function startEdit() {
+    setEditTitle(task.title);
+    setEditDate(task.date);
+    setEditPriority(task.priority);
+    setIsEditing(true);
+  }
+
+  function saveEdit() {
+    const updatedTask = {
+      ...task,
+      title: editTitle.trim(),
+      date: editDate,
+      priority: editPriority,
+    };
+
+    onUpdate(updatedTask);
+    setIsEditing(false);
+  }
+
+  function cancelEdit() {
+    setIsEditing(false);
+  }
+
   return (
     <li className={`task-item ${task.completed ? "done" : ""}`}>
-      <label className="task-main">
-        <input
-          type="checkbox"
-          checked={task.completed}
-          onChange={() => onToggle(task.id)}
-        />
-        <span className="task-title text-white">{task.title}</span>
-      </label>
-      <div className="task-meta">
-        <span className={`priority ${task.priority.toLowerCase()}`}>
-          {task.priority}
-        </span>
-        <span className={`date ${isOverdue ? "overdue" : ""}`}>
-          {formatMMDDYYYY(task.date)}
-        </span>
-        <button className="btn btn-danger" onClick={() => onDelete(task.id)}>
-          <BsIcons.BsTrash className="text-dark me-1" />
-        </button>
-      </div>
+      {!isEditing ? (
+        <>
+          {/* NORMAL MODE */}
+          <label className="task-main">
+            <input
+              type="checkbox"
+              checked={task.completed}
+              onChange={() => onToggle(task.id)}
+            />
+            <span className="task-title text-white">{task.title}</span>
+          </label>
+
+          <div className="task-meta">
+            <span className={`priority ${task.priority.toLowerCase()}`}>
+              {task.priority}
+            </span>
+
+            <span className={`date ${isOverdue ? "overdue" : ""}`}>
+              {formatMMDDYYYY(task.date)}
+            </span>
+
+            {/* EDIT BUTTON */}
+            <button className="btn btn-warning" onClick={startEdit}>
+              <MdIcons.MdEdit className="text-dark me-1" />
+            </button>
+
+            {/* DELETE BUTTON */}
+            <button className="btn btn-danger" onClick={() => onDelete(task.id)}>
+              <BsIcons.BsTrash className="text-dark me-1" />
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          {/* EDIT MODE */}
+          <div className="task-add-form" style={{ flex: 1 }}>
+
+            {/* Title */}
+            <input
+              type="text"
+              value={editTitle}
+              onChange={(e) => setEditTitle(e.target.value)}
+              placeholder="Task name"
+            />
+
+            {/* Date */}
+            <input
+              type="date"
+              value={editDate}
+              onChange={(e) => setEditDate(e.target.value)}
+            />
+
+            {/* Priority */}
+            <select
+              value={editPriority}
+              onChange={(e) => setEditPriority(e.target.value)}
+            >
+              <option>Low</option>
+              <option>Medium</option>
+              <option>High</option>
+            </select>
+
+            {/* Save */}
+            <button className="btn btn-primary" onClick={saveEdit}>
+              Save
+            </button>
+
+            {/* Cancel */}
+            <button className="btn btn-secondary" onClick={cancelEdit}>
+              Cancel
+            </button>
+          </div>
+        </>
+      )}
     </li>
   );
 }
