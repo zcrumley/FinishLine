@@ -1,4 +1,4 @@
-import {useState} from "react";
+import { useState } from "react";
 import "./Login.css";
 
 export default function Login({ onLogin }) {
@@ -9,7 +9,6 @@ export default function Login({ onLogin }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-
     // simplified user logins
     // if time permits we can add a create user name and password and store them hashed in an array
 
@@ -19,11 +18,16 @@ export default function Login({ onLogin }) {
       nuchari: "password",
     };
 
-    if (mockUsers[username] === password) {
+    // normalize username: trim spaces + lowercase
+    const normalized = username.trim().toLowerCase();
+
+    if (mockUsers[normalized] === password) {
       setMessage("Welcome!");
-      onLogin(); // sets status to logged in
+
+      // pass the normalized username up to App
+      onLogin(normalized); // sets status to logged in
     } else {
-      setMessage("Invalid username or password");  //feel free to adjust the message 
+      setMessage("Invalid username or password"); // feel free to adjust the message
     }
   };
 
