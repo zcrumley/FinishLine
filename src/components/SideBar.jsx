@@ -38,12 +38,7 @@ export default function SideBar({ lists, onLogout }) {
         >
           <FaBars color="white" />
         </button>
-        <button
-          className={!sideBar ? "menu-bars active" : "menu-bars"}
-          onClick={toggleSidebar}
-        >
-          <FaBars color="white" />
-        </button>
+       
       </div>
 
       {/* SLIDE-OUT MENU */}
