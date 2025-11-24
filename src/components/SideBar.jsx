@@ -38,6 +38,12 @@ export default function SideBar({ lists, onLogout }) {
         >
           <FaBars color="white" />
         </button>
+        <button
+          className={!sideBar ? "menu-bars active" : "menu-bars"}
+          onClick={toggleSidebar}
+        >
+          <FaBars color="white" />
+        </button>
       </div>
 
       {/* SLIDE-OUT MENU */}
@@ -53,27 +59,6 @@ export default function SideBar({ lists, onLogout }) {
                 <FaArrowLeft />
               </button>
             </li>
-<<<<<<< HEAD
-          ))}
-
-          {/* LOGOUT BUTTON */}
-          <li className="nav-text">
-            <button
-              className="sidebar-btn logout-btn"
-              onClick={() => {
-                if (onLogout) {
-                  onLogout();      // sets isLoggedIn to false in App
-                }
-                toggleSidebar();     // closes the sidebar
-              }}
-            >
-              <FaArrowLeft className="me-2" />
-              Logout
-            </button>
-          </li>
-
-        </ul>
-=======
 
             {/* ADD LIST NAV LINK */}
             <li className="nav-text">
@@ -108,10 +93,26 @@ export default function SideBar({ lists, onLogout }) {
                 </button>
               </li>
             ))}
-          </ul>
+  
+          {/* LOGOUT BUTTON */}
+          <li className="nav-text">
+            <button
+              className="sidebar-btn logout-btn"
+              onClick={() => {
+                if (onLogout) {
+                  onLogout();      // sets isLoggedIn to false in App
+                }
+                toggleSidebar();     // closes the sidebar
+              }}
+            >
+              <FaArrowLeft className="me-2" />
+              Logout
+            </button>
+          </li>
+
+        </ul>
         </div>
 
->>>>>>> origin/main
       </nav>
     </>
   );
