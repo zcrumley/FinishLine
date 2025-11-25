@@ -3,16 +3,22 @@ import "./TaskList.css"; // Reuse your existing styles (or make a TaskItem.css l
 import * as BsIcons from "react-icons/bs";
 import * as MdIcons from "react-icons/md";
 
-/* -----------------------------------------
-   FIX: Format YYYY-MM-DD → MM/DD/YYYY
-   WITHOUT using new Date() (avoids timezone shifts)
------------------------------------------- */
+// Helper: format YYYY-MM-DD → MM/DD/YYYY for display
 function formatMMDDYYYY(dateString) {
   if (!dateString) return "";
   const parts = dateString.split("-");
   if (parts.length !== 3) return dateString;
   const [year, month, day] = parts;
   return `${month}/${day}/${year}`;
+}
+
+// Local YYYY-MM-DD (matches TaskList)
+function getTodayLocal() {
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 /**
@@ -23,23 +29,13 @@ function formatMMDDYYYY(dateString) {
  *
  * Props:
  *  - task: { id, title, date, priority, completed }
- *  - onToggle: function(taskId)
- *  - onDelete: function(taskId)
- *  - onUpdate: function(updatedTask)
+ *  - onToggle: function(taskId) – toggles completion
+ *  - onDelete: function(taskId) – deletes this task
  */
 export default function TaskItem({ task, onToggle, onDelete, onUpdate }) {
-  /* -----------------------------------------
-     FIX: Overdue checks STILL need real dates.
-     BUT this is safe because YYYY-MM-DD parses correctly.
-  ------------------------------------------ */
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const taskDateObj = new Date(task.date);
-  taskDateObj.setHours(0, 0, 0, 0);
-
-  const isOverdue =
-    !task.completed && taskDateObj < today;
+  // Determine if the task is overdue
+  const todayString = getTodayLocal();
+  const isOverdue = !task.completed && task.date < todayString;
 
   // Editing state for this task
   const [isEditing, setIsEditing] = useState(false);

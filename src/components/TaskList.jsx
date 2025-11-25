@@ -4,9 +4,8 @@ import TaskItem from "./TaskItem";
 import * as BsIcons from "react-icons/bs";
 import * as MdIcons from "react-icons/md";
 
-/* -------------------------------
-   FIX 1: Safe local MM/DD/YYYY formatter
--------------------------------- */
+// Safe local MM/DD/YYYY formatter
+
 function formatMMDDYYYY(dateString) {
   if (!dateString) return "";
   const parts = dateString.split("-");
@@ -15,9 +14,8 @@ function formatMMDDYYYY(dateString) {
   return `${month}/${day}/${year}`;
 }
 
-/* -------------------------------
-   FIX 2: Local YYYY-MM-DD generator
--------------------------------- */
+//  Local YYYY-MM-DD generator
+
 function getTodayLocal() {
   const d = new Date();
   const year = d.getFullYear();
@@ -51,9 +49,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
   const priorityRankLowFirst = { Low: 0, Medium: 1, High: 2 };
   const priorityRankHighFirst = { High: 0, Medium: 1, Low: 2 };
 
-  /* -------------------------------
-     Add Task (FIX: Keep local date)
-  -------------------------------- */
+ 
   function addTask(e) {
     e.preventDefault();
     if (!taskTitle.trim() || !taskDate.trim()) return;
@@ -61,7 +57,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     const newTask = {
       id: crypto.randomUUID ? crypto.randomUUID() : Date.now(),
       title: taskTitle.trim(),
-      date: taskDate, // stays YYYY-MM-DD
+      date: taskDate, 
       priority,
       completed: false,
     };
@@ -130,7 +126,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     priorityRankHighFirst[a.priority] - priorityRankHighFirst[b.priority];
 
   const compareByDueDateAsc = (a, b) =>
-    new Date(a.date) - new Date(b.date); // still safe, YYYY-MM-DD works
+    new Date(a.date) - new Date(b.date); 
 
   const compareByDueDateDesc = (a, b) =>
     new Date(b.date) - new Date(a.date);
@@ -156,25 +152,23 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
   /* -------------------------------
      FILTERING
   -------------------------------- */
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  const todayString = getTodayLocal();
 
   const visibleTasks = sortedTasks.filter((task) => {
     if (filterOption === "low" && task.priority !== "Low") return false;
     if (filterOption === "medium" && task.priority !== "Medium") return false;
     if (filterOption === "high" && task.priority !== "High") return false;
 
-    if (dateFilter !== "any") {
-      const taskDateObj = new Date(task.date);
-      taskDateObj.setHours(0, 0, 0, 0);
+    if (dateFilter === "past") {
+      return task.date < todayString;
+    }
 
-      if (dateFilter === "past" && !(taskDateObj < today)) return false;
-      if (
-        dateFilter === "today" &&
-        taskDateObj.getTime() !== today.getTime()
-      )
-        return false;
-      if (dateFilter === "upcoming" && !(taskDateObj > today)) return false;
+    if (dateFilter === "today") {
+      return task.date === todayString;
+    }
+
+    if (dateFilter === "upcoming") {
+      return task.date > todayString;
     }
 
     return true;
