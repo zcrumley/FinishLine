@@ -4,58 +4,56 @@ import TaskItem from "./TaskItem";
 import * as BsIcons from "react-icons/bs";
 import * as MdIcons from "react-icons/md";
 
-// Helper: format YYYY-MM-DD → MM/DD/YYYY for display
+/* -------------------------------
+   FIX 1: Safe local MM/DD/YYYY formatter
+-------------------------------- */
 function formatMMDDYYYY(dateString) {
   if (!dateString) return "";
-  const d = new Date(dateString);
-  if (Number.isNaN(d.getTime())) return dateString;
+  const parts = dateString.split("-");
+  if (parts.length !== 3) return dateString;
+  const [year, month, day] = parts;
+  return `${month}/${day}/${year}`;
+}
 
+/* -------------------------------
+   FIX 2: Local YYYY-MM-DD generator
+-------------------------------- */
+function getTodayLocal() {
+  const d = new Date();
+  const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
-  const year = d.getFullYear();
-  return `${month}/${day}/${year}`;
+  return `${year}-${month}-${day}`;
 }
 
 // Each TaskList holds multiple tasks
 export default function TaskList({ list, onUpdateList, onDeleteList }) {
   // New task input state
   const [taskTitle, setTaskTitle] = useState("");
-  const [taskDate, setTaskDate] = useState(
-    () => new Date().toISOString().split("T")[0]
-  );
+  const [taskDate, setTaskDate] = useState(() => getTodayLocal());  // FIXED
   const [priority, setPriority] = useState("Medium");
 
-  // Sort state for this list
-  // "default" | "priorityLowHigh" | "priorityHighLow" | "dueDateAsc" | "dueDateDesc"
+  // Sort state
   const [sortOption, setSortOption] = useState("default");
 
-  // Priority filter state
-  // "all" | "low" | "medium" | "high"
+  // Priority filter
   const [filterOption, setFilterOption] = useState("all");
 
-  // Date filter state
-  // "any" | "past" | "today" | "upcoming"
+  // Date filter
   const [dateFilter, setDateFilter] = useState("any");
 
-  // Editing state for this list
+  // Editing list title/date
   const [isEditing, setIsEditing] = useState(false);
   const [editTitle, setEditTitle] = useState(list.title);
   const [editDate, setEditDate] = useState(list.date);
 
-  // Priority mappings for different sort directions
-  const priorityRankLowFirst = {
-    Low: 0,
-    Medium: 1,
-    High: 2,
-  };
+  // Priority sort maps
+  const priorityRankLowFirst = { Low: 0, Medium: 1, High: 2 };
+  const priorityRankHighFirst = { High: 0, Medium: 1, Low: 2 };
 
-  const priorityRankHighFirst = {
-    High: 0,
-    Medium: 1,
-    Low: 2,
-  };
-
-  // Adds a new task to this list
+  /* -------------------------------
+     Add Task (FIX: Keep local date)
+  -------------------------------- */
   function addTask(e) {
     e.preventDefault();
     if (!taskTitle.trim() || !taskDate.trim()) return;
@@ -63,7 +61,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     const newTask = {
       id: crypto.randomUUID ? crypto.randomUUID() : Date.now(),
       title: taskTitle.trim(),
-      date: taskDate,
+      date: taskDate, // stays YYYY-MM-DD
       priority,
       completed: false,
     };
@@ -71,11 +69,11 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     onUpdateList({ ...list, tasks: [...list.tasks, newTask] });
 
     setTaskTitle("");
-    setTaskDate(new Date().toISOString().split("T")[0]);
+    setTaskDate(getTodayLocal());  // FIXED
     setPriority("Medium");
   }
 
-  // Toggles whether a task is complete
+  // Toggle task completion
   function toggleComplete(taskId) {
     onUpdateList({
       ...list,
@@ -85,7 +83,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     });
   }
 
-  // Edits a single task
+  // Edit list header
   function startEdit() {
     setEditTitle(list.title);
     setEditDate(list.date);
@@ -98,7 +96,6 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
       title: editTitle.trim(),
       date: editDate,
     };
-
     onUpdateList(updated);
     setIsEditing(false);
   }
@@ -107,7 +104,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     setIsEditing(false);
   }
 
-  // Deletes a single task
+  // Delete single task
   function deleteTask(taskId) {
     onUpdateList({
       ...list,
@@ -115,7 +112,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     });
   }
 
-  // Deletes the entire list
+  // Delete entire list
   function deleteList() {
     const ok = window.confirm(
       `Delete list "${list.title}"? This cannot be undone.`
@@ -123,8 +120,9 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     if (ok) onDeleteList(list.id);
   }
 
-  // ---- SORTING HELPERS ----
-
+  /* -------------------------------
+     SORTING HELPERS
+  -------------------------------- */
   const compareByPriorityLowHigh = (a, b) =>
     priorityRankLowFirst[a.priority] - priorityRankLowFirst[b.priority];
 
@@ -132,65 +130,64 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
     priorityRankHighFirst[a.priority] - priorityRankHighFirst[b.priority];
 
   const compareByDueDateAsc = (a, b) =>
-    new Date(a.date) - new Date(b.date);
+    new Date(a.date) - new Date(b.date); // still safe, YYYY-MM-DD works
 
   const compareByDueDateDesc = (a, b) =>
     new Date(b.date) - new Date(a.date);
 
   function compareTasks(a, b) {
-    // 1. Incomplete tasks first
     if (a.completed !== b.completed) {
-      return a.completed ? 1 : -1; // completed go to the bottom
+      return a.completed ? 1 : -1;
     }
 
-    // 2. Apply selected sort option
     if (sortOption === "priorityLowHigh") return compareByPriorityLowHigh(a, b);
     if (sortOption === "priorityHighLow") return compareByPriorityHighLow(a, b);
     if (sortOption === "dueDateAsc") return compareByDueDateAsc(a, b);
     if (sortOption === "dueDateDesc") return compareByDueDateDesc(a, b);
 
-    // 3. Default: no reordering (keep created order)
     return 0;
   }
 
-  // Make a sorted copy for display only (do NOT mutate props)
   const sortedTasks =
     sortOption === "default"
-      ? [...list.tasks] // no sorting, just a copy
+      ? [...list.tasks]
       : [...list.tasks].sort(compareTasks);
 
-  // ---- FILTERING STEP: PRIORITY + DATE ----
-
+  /* -------------------------------
+     FILTERING
+  -------------------------------- */
   const today = new Date();
-  today.setHours(0, 0, 0, 0); // normalize to midnight
+  today.setHours(0, 0, 0, 0);
 
   const visibleTasks = sortedTasks.filter((task) => {
-    // Priority filter
     if (filterOption === "low" && task.priority !== "Low") return false;
     if (filterOption === "medium" && task.priority !== "Medium") return false;
     if (filterOption === "high" && task.priority !== "High") return false;
 
-    // Date filter
     if (dateFilter !== "any") {
       const taskDateObj = new Date(task.date);
       taskDateObj.setHours(0, 0, 0, 0);
 
       if (dateFilter === "past" && !(taskDateObj < today)) return false;
-      if (dateFilter === "today" && taskDateObj.getTime() !== today.getTime())
+      if (
+        dateFilter === "today" &&
+        taskDateObj.getTime() !== today.getTime()
+      )
         return false;
       if (dateFilter === "upcoming" && !(taskDateObj > today)) return false;
     }
 
-    return true; // passes all filters
+    return true;
   });
 
+  /* -------------------------------
+     JSX
+  -------------------------------- */
   return (
     <div className="task-list-card">
-      {/* List title and delete button */}
       <header className="task-list-header">
         {!isEditing ? (
           <>
-            {/* Normal view mode */}
             <div>
               <h3 className="text-white">{list.title}</h3>
               <p className="text-white">{formatMMDDYYYY(list.date)}</p>
@@ -208,16 +205,13 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           </>
         ) : (
           <>
-            {/* EDIT MODE */}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
               <input
                 type="text"
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
                 className="form-control"
-                placeholder="List Title"
               />
-
               <input
                 type="date"
                 value={editDate}
@@ -238,7 +232,7 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
         )}
       </header>
 
-      {/* Form to add a task */}
+      {/* Add Task */}
       <form className="task-add-form" onSubmit={addTask}>
         <input
           type="text"
@@ -246,11 +240,13 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           value={taskTitle}
           onChange={(e) => setTaskTitle(e.target.value)}
         />
+
         <input
           type="date"
           value={taskDate}
           onChange={(e) => setTaskDate(e.target.value)}
         />
+
         <select
           value={priority}
           onChange={(e) => setPriority(e.target.value)}
@@ -259,20 +255,17 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           <option>Medium</option>
           <option>High</option>
         </select>
+
         <button className="btn btn-primary" type="submit">
           <BsIcons.BsFillPlusCircleFill className="text-white me-1" />
           Add Task
         </button>
       </form>
 
-      {/* Sort + Filter controls */}
+      {/* Sort + Filter Controls */}
       <div className="task-controls mb-2">
-        {/* Sort dropdown */}
         <div className="task-sort">
-          <label
-            className="text-white me-2"
-            htmlFor={`sort-${list.id}`}
-          >
+          <label className="text-white me-2" htmlFor={`sort-${list.id}`}>
             Sort by:
           </label>
           <select
@@ -288,7 +281,6 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           </select>
         </div>
 
-        {/* Priority filter */}
         <div className="task-filter">
           <label
             className="text-white me-2"
@@ -299,7 +291,9 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           <select
             id={`filter-${list.id}`}
             value={filterOption}
-            onChange={(e) => setFilterOption(e.target.value)}
+            onChange={(e) =>
+              setFilterOption(e.target.value)
+            }
           >
             <option value="all">All</option>
             <option value="low">Low only</option>
@@ -308,7 +302,6 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
           </select>
         </div>
 
-        {/* Date filter */}
         <div className="task-filter">
           <label
             className="text-white me-2"
@@ -329,11 +322,12 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
         </div>
       </div>
 
-      {/* List of all tasks (after sort + filters) */}
+      {/* Task list */}
       <ul className="task-list">
         {visibleTasks.length === 0 && (
           <li className="empty">No tasks match these filters.</li>
         )}
+
         {visibleTasks.map((t) => (
           <TaskItem
             key={t.id}
@@ -343,9 +337,9 @@ export default function TaskList({ list, onUpdateList, onDeleteList }) {
             onUpdate={(updatedTask) => {
               onUpdateList({
                 ...list,
-                tasks: list.tasks.map(x =>
+                tasks: list.tasks.map((x) =>
                   x.id === updatedTask.id ? updatedTask : x
-                )
+                ),
               });
             }}
           />
