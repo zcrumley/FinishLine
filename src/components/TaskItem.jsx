@@ -6,13 +6,19 @@ import * as MdIcons from "react-icons/md";
 // Helper: format YYYY-MM-DD → MM/DD/YYYY for display
 function formatMMDDYYYY(dateString) {
   if (!dateString) return "";
-  const d = new Date(dateString);
-  if (Number.isNaN(d.getTime())) return dateString;
+  const parts = dateString.split("-");
+  if (parts.length !== 3) return dateString;
+  const [year, month, day] = parts;
+  return `${month}/${day}/${year}`;
+}
 
+// Local YYYY-MM-DD (matches TaskList)
+function getTodayLocal() {
+  const d = new Date();
+  const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
-  const year = d.getFullYear();
-  return `${month}/${day}/${year}`;
+  return `${year}-${month}-${day}`;
 }
 
 /**
@@ -28,7 +34,8 @@ function formatMMDDYYYY(dateString) {
  */
 export default function TaskItem({ task, onToggle, onDelete, onUpdate }) {
   // Determine if the task is overdue
-  const isOverdue = !task.completed && new Date(task.date) < new Date();
+  const todayString = getTodayLocal();
+  const isOverdue = !task.completed && task.date < todayString;
 
   // Editing state for this task
   const [isEditing, setIsEditing] = useState(false);
@@ -97,7 +104,6 @@ export default function TaskItem({ task, onToggle, onDelete, onUpdate }) {
         <>
           {/* EDIT MODE */}
           <div className="task-add-form" style={{ flex: 1 }}>
-
             {/* Title */}
             <input
               type="text"

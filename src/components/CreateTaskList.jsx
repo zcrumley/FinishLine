@@ -1,58 +1,50 @@
 import { useState, useEffect, useRef } from "react";
 import "./CreateTaskList.css";
 import * as BsIcons from "react-icons/bs";
-// import * as IoIcons from "react-icons/io5";
 
-// Helper to get today's date in YYYY-MM-DD format
-function getToday() {
-  const today = new Date();
-  return today.toISOString().split("T")[0];
+// Local fix: avoid UTC conversion
+function getTodayLocal() {
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
-// Component: lets the user open a form and create a new list (title + date)
 export default function CreateTaskList({ onAddList }) {
-  // Controls whether the form is visible
   const [showForm, setShowForm] = useState(false);
-  // Controlled inputs for list title and date
   const [title, setTitle] = useState("");
-  const [date, setDate] = useState(() => getToday());
+  const [date, setDate] = useState(getTodayLocal);
 
-  // Ref so we can focus the title input when the form opens
   const titleInputRef = useRef(null);
 
-  // Focus title input when form is shown
+  // Focus when form opens
   useEffect(() => {
     if (showForm && titleInputRef.current) {
       titleInputRef.current.focus();
     }
   }, [showForm]);
 
-  // Allow Escape key to cancel/close the form
+  // ESC closes form
   useEffect(() => {
-    function handleKeyDown(e) {
-      if (e.key === "Escape" && showForm) {
-        handleCancel();
-      }
+    function handleEsc(e) {
+      if (e.key === "Escape" && showForm) handleCancel();
     }
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
   }, [showForm]);
 
-  // Open the form UI
   function handleOpenForm() {
     setShowForm(true);
-    // Make sure date is set when opening the form
-    setDate((prev) => prev || getToday());
+    setDate(getTodayLocal());
   }
 
-  // Close and reset inputs
   function handleCancel() {
     setShowForm(false);
     setTitle("");
-    setDate(getToday()); // reset to today's date instead of ""
+    setDate(getTodayLocal());
   }
 
-  // Validate and send the new list up to the parent (App)
   function handleSubmit(e) {
     e.preventDefault();
 
@@ -70,17 +62,15 @@ export default function CreateTaskList({ onAddList }) {
 
     onAddList(newList);
 
-    // Reset for next time
     setTitle("");
-    setDate(getToday()); // reset to today's date instead of ""
+    setDate(getTodayLocal());
     setShowForm(false);
   }
 
-  // When hidden: show a single button that opens the form
+  // CLOSED — button only
   if (!showForm) {
     return (
       <div className="create-task-list">
-        {/* Accessible button: announces that it opens a dialog form */}
         <button className="btn btn-primary" onClick={handleOpenForm}>
           <BsIcons.BsFillPlusCircleFill className="text-white me-1" />
           Add List
@@ -89,19 +79,19 @@ export default function CreateTaskList({ onAddList }) {
     );
   }
 
-  // When visible: show the form for creating a new list
+  // OPEN — full form
   return (
     <form
       className="create-task-list form-card"
       onSubmit={handleSubmit}
       role="dialog"
-      aria-label="Create New List"
+      aria-label="Create New To-Do List"
     >
       <h2 className="text-white">Create New To-Do List</h2>
 
       <div className="form-group">
         <label className="text-white" htmlFor="listTitle">
-          List Title{" "}
+          List Title
         </label>
         <input
           id="listTitle"
@@ -115,7 +105,7 @@ export default function CreateTaskList({ onAddList }) {
 
       <div className="form-group">
         <label className="text-white" htmlFor="listDate">
-          Date{" "}
+          Date
         </label>
         <input
           id="listDate"
@@ -129,11 +119,7 @@ export default function CreateTaskList({ onAddList }) {
         <button type="submit" className="btn btn-primary m-2">
           Add
         </button>
-        <button
-          type="button"
-          className="btn btn-danger"
-          onClick={handleCancel}
-        >
+        <button type="button" className="btn btn-danger" onClick={handleCancel}>
           Cancel
         </button>
       </div>
