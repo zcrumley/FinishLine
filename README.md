@@ -1,21 +1,178 @@
-# React + Vite
+```
+=====================================================================
+███████╗██╗███╗   ██╗██╗███████╗██╗  ██╗██╗     ██╗███╗   ██╗███████╗
+██╔════╝██║████╗  ██║██║██╔════╝██║  ██║██║     ██║████╗  ██║██╔════╝
+█████╗  ██║██╔██╗ ██║██║███████╗███████║██║     ██║██╔██╗ ██║█████╗  
+██╔══╝  ██║██║╚██╗██║██║╚════██║██╔══██║██║     ██║██║╚██╗██║██╔══╝  
+██║     ██║██║ ╚████║██║███████║██║  ██║███████╗██║██║ ╚████║███████╗
+╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝╚═╝  ╚═══╝╚══════╝
+=====================================================================
+```
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 🌟 FinishLine
+A multi-list, persistent React to-do manager with sorting, filtering, and web-based friendly navigation
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🏷️ Badges
+<p align="left"> <img src="https://img.shields.io/badge/React-18.0-blue?logo=react&logoColor=white" /> <img src="https://img.shields.io/badge/Vite-Build-orange?logo=vite&logoColor=white" /> <img src="https://img.shields.io/badge/UI-Bootstrap-purple?logo=bootstrap&logoColor=white" /> <img src="https://img.shields.io/badge/State-React%20Hooks-61DAFB?logo=react" /> </p>
 
-## React Compiler
+---
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+# 🔥 Project Overview
 
-Note: This will impact Vite dev & build performances.
+FinishLine is a React-based task management application designed to help users easily organize their daily workflow through customizable task lists. Every user can create multiple lists, add tasks with due dates and priorities, sort or filter tasks, and view them through a simplified, web-based friendly sidebar navigation.
 
-## Expanding the ESLint configuration
+All data is stored automatically in username-scoped localStorage, ensuring persistence even after closing the browser.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## ✨ This project was created collaboratively by:
 
-This is me, Nuchari Phillips, uploading a change to the README.md that team members should remove at some point.
-This is your boy Raymond, dropping some lines. Also need to delete at somepoint. I Raymond can work on this to make it update on the app and how to use it. 
+### Nuchari Phillips • Zachary Crumley • Raymond Rowland
+
+
+![FinishLine Screenshot](./src/assets/finishline-demo.png)
+
+
+---
+
+# 🔥 Getting Started
+### For Users
+1. Download the Project
+
+    GitHub → Code → Download ZIP
+
+2. Install Node.js
+
+    <https://nodejs.org>
+
+3. Install Dependencies
+
+    ``` npm install ```
+
+4. Run the App
+
+    ``` npm run dev ```
+
+5. Login Using One of the Mock Accounts
+
+| Username | Password |
+| -------- | -------- |
+| nuchari  | password |
+| zachary  | password |
+| raymond  | password |
+
+---
+
+# 🔥 Project Structure
+
+```
+src/
+  App.jsx
+  main.jsx
+  index.css
+  App.css
+
+  components/
+    Login.jsx
+    SideBar.jsx
+    TaskItem.jsx
+    TaskList.jsx
+    CreateTaskList.jsx
+    FinishLineLogo.jsx
+    SiteFooter.jsx
+
+  pages/
+    HomePage.jsx
+    AllListsPage.jsx
+    TaskListPage.jsx
+
+  styles/
+    *.css
+```
+
+# 🌟 Features
+### ✔ Multi-List System
+
+- Create multiple task lists
+
+- Edit title & date
+
+- Delete lists safely
+
+### ✔ Task Management
+
+- Add tasks with due dates & priority
+
+- Edit tasks inline
+
+- Delete tasks
+
+- Mark tasks completed
+
+- Overdue highlighting
+
+### ✔ Sorting & Filtering
+
+- Sort tasks (priority or due date)
+
+- Filter tasks (priority or past/today/upcoming)
+
+### ✔ Responsive Sidebar Navigation
+
+- Hamburger menu
+
+- Slide-out navigation
+
+- Quick access to lists
+
+- Logout button
+
+### ✔ Persistent Storage
+
+- Data stored using ``` localStorage ```
+
+- Username-scoped: ``` finishline_v1_<username>```
+
+---
+
+# 🔥 Contributing
+
+We welcome improvements!
+
+Contribution Guidelines
+
+- Use React functional components + hooks
+
+- Write readable, clean code
+
+- Follow existing folder structure
+
+- Match dark theme/UI style
+
+- Test features before submitting PR
+
+- Use descriptive PR titles
+
+- Discuss major changes in Issues first
+
+### Code of Conduct
+
+Participate respectfully, provide constructive feedback, and collaborate in good faith.
+
+---
+
+# 🔥 Acknowledgments
+
+Special thanks to:
+
+Our instructor Professor Kevin Paterson and course guidance
+
+React, Bootstrap, and Vite documentation
+
+Open-source community for inspiration
+
+Team FinishLine for collaboration and perseverance
+
+
+#
+# 🎉 Thank You for Using FinishLine!
