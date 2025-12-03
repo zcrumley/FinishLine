@@ -90,7 +90,9 @@ export default function App() {
         <header className="header-container">
           <FinishLineLogo />
         </header>
-        <Login onLogin={handleLogin} />
+        <main className="main-content">
+          <Login onLogin={handleLogin} />
+        </main>
         <SiteFooter />
       </div>
     );
