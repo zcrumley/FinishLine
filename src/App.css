@@ -14,7 +14,7 @@ body {
   flex-direction: column;
 }
 
-main, .login-page {
+main {
   flex: 1; /* pushes footer down */
 }
 
