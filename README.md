@@ -67,27 +67,38 @@ All data is stored automatically in username-scoped localStorage, ensuring persi
 
 ```
 src/
+  App.css
   App.jsx
   main.jsx
   index.css
+  main.jsx
   App.css
+assets/
+  Flags.png
+  react.svg
 
   components/
-    Login.jsx
-    SideBar.jsx
-    TaskItem.jsx
-    TaskList.jsx
-    CreateTaskList.jsx
+    CreateTaskList.css
+    CreateTaskList.jsx    
     FinishLineLogo.jsx
+    Login.css
+    Login.jsx
+    Logout.jsx
+    SideBar.css
+    SideBar.jsx
     SiteFooter.jsx
+    TaskItem.jsx
+    TaskList.css
+    TaskList.jsx
+    
+    
 
   pages/
-    HomePage.jsx
     AllListsPage.jsx
+    HomePage.jsx    
     TaskListPage.jsx
 
-  styles/
-    *.css
+
 ```
 
 # 🌟 Features
