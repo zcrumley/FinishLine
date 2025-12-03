@@ -66,38 +66,46 @@ All data is stored automatically in username-scoped localStorage, ensuring persi
 # 🔥 Project Structure
 
 ```
-src/
-  App.css
-  App.jsx
-  main.jsx
-  index.css
-  main.jsx
-  App.css
-assets/
-  Flags.png
-  react.svg
-
-  components/
-    CreateTaskList.css
-    CreateTaskList.jsx    
-    FinishLineLogo.jsx
-    Login.css
-    Login.jsx
-    Logout.jsx
-    SideBar.css
-    SideBar.jsx
-    SiteFooter.jsx
-    TaskItem.jsx
-    TaskList.css
-    TaskList.jsx
-    
-    
-
-  pages/
-    AllListsPage.jsx
-    HomePage.jsx    
-    TaskListPage.jsx
-
+TODO-TEAM2-REACT-APP/
+│
+├── node_modules/                
+├── public/                      
+│
+├── src/                         
+│   │
+│   ├── assets/                  
+│   │   └── finishline-demo.png
+│   │
+│   ├── components/              
+│   │   ├── CreateTaskList.css
+│   │   ├── CreateTaskList.jsx
+│   │   ├── FinishLineLogo.jsx
+│   │   ├── Login.css
+│   │   ├── Login.jsx
+│   │   ├── Logout.jsx
+│   │   ├── SideBar.css
+│   │   ├── SideBar.jsx
+│   │   ├── SiteFooter.jsx
+│   │   ├── TaskItem.jsx
+│   │   ├── TaskList.css
+│   │   └── TaskList.jsx
+│   │
+│   ├── pages/                   
+│   │   ├── AllListsPage.jsx
+│   │   ├── HomePage.jsx
+│   │   └── TaskListPage.jsx
+│   │
+│   ├── App.css                  
+│   ├── App.jsx                  
+│   ├── index.css                
+│   └── main.jsx                 
+│
+├── .gitignore                   
+├── eslint.config.js             
+├── index.html                   
+├── package-lock.json
+├── package.json                 
+└── README.md                    
 
 ```
 
@@ -183,7 +191,6 @@ React, Bootstrap, and Vite documentation
 Open-source community for inspiration
 
 Team FinishLine for collaboration and perseverance
-
 
 #
 # 🎉 Thank You for Using FinishLine!
