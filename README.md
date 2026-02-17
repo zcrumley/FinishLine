@@ -141,41 +141,7 @@ TODO-TEAM2-REACT-APP/
 
 ---
 
-#  Contributing
 
-We welcome improvements!
-
-Contribution Guidelines
-
-- Use React functional components + hooks
-
-- Write readable, clean code
-
-- Follow existing folder structure
-
-- Match dark theme/UI style
-
-- Test features before submitting PR
-
-- Use descriptive PR titles
-
-- Discuss major changes in Issues first
-
-### Code of Conduct
-
-Participate respectfully, provide constructive feedback, and collaborate in good faith.
-
----
-
-#  Acknowledgments
-
-Special thanks to:
-
-Our instructor Professor Kevin Paterson and course guidance
-
-React, Bootstrap, and Vite documentation
-
-Open-source community for inspiration
 
 Team FinishLine for collaboration and perseverance
 
