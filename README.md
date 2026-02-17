@@ -1,33 +1,21 @@
-```
-=====================================================================
-███████╗██╗███╗   ██╗██╗███████╗██╗  ██╗██╗     ██╗███╗   ██╗███████╗
-██╔════╝██║████╗  ██║██║██╔════╝██║  ██║██║     ██║████╗  ██║██╔════╝
-█████╗  ██║██╔██╗ ██║██║███████╗███████║██║     ██║██╔██╗ ██║█████╗  
-██╔══╝  ██║██║╚██╗██║██║╚════██║██╔══██║██║     ██║██║╚██╗██║██╔══╝  
-██║     ██║██║ ╚████║██║███████║██║  ██║███████╗██║██║ ╚████║███████╗
-╚═╝     ╚═╝╚═╝  ╚═══╝╚═╝╚══════╝╚═╝  ╚═╝╚══════╝╚═╝╚═╝  ╚═══╝╚══════╝
-=====================================================================
-```
 
-# 🌟 FinishLine
+
+#  FinishLine
 A multi-list, persistent React to-do manager with sorting, filtering, and web-based friendly navigation
 
 ---
 
-### 🏷️ Badges
+###  Badges
 <p align="left"> <img src="https://img.shields.io/badge/React-18.0-blue?logo=react&logoColor=white" /> <img src="https://img.shields.io/badge/Vite-Build-orange?logo=vite&logoColor=white" /> <img src="https://img.shields.io/badge/UI-Bootstrap-purple?logo=bootstrap&logoColor=white" /> <img src="https://img.shields.io/badge/State-React%20Hooks-61DAFB?logo=react" /> </p>
 
 ---
 
-# 🔥 Project Overview
+#  Project Overview
 
 FinishLine is a React-based task management application designed to help users easily organize their daily workflow through customizable task lists. Every user can create multiple lists, add tasks with due dates and priorities, sort or filter tasks, and view them through a simplified, web-based friendly sidebar navigation.
 
 All data is stored automatically in username-scoped localStorage, ensuring persistence even after closing the browser.
 
-## ✨ This project was created collaboratively by:
-
-### Nuchari Phillips • Zachary Crumley • Raymond Rowland
 
 
 ![FinishLine Screenshot](./src/assets/finishline-demo.png)
@@ -35,7 +23,7 @@ All data is stored automatically in username-scoped localStorage, ensuring persi
 
 ---
 
-# 🔥 Getting Started
+#  Getting Started
 ### For Users
 1. Download the Project
 
@@ -57,13 +45,12 @@ All data is stored automatically in username-scoped localStorage, ensuring persi
 
 | Username | Password |
 | -------- | -------- |
-| nuchari  | password |
 | zachary  | password |
-| raymond  | password |
+
 
 ---
 
-# 🔥 Project Structure
+#  Project Structure
 
 ```
 TODO-TEAM2-REACT-APP/
@@ -109,8 +96,8 @@ TODO-TEAM2-REACT-APP/
 
 ```
 
-# 🌟 Features
-### ✔ Multi-List System
+#  Features
+###  Multi-List System
 
 - Create multiple task lists
 
@@ -118,7 +105,7 @@ TODO-TEAM2-REACT-APP/
 
 - Delete lists safely
 
-### ✔ Task Management
+###  Task Management
 
 - Add tasks with due dates & priority
 
@@ -130,13 +117,13 @@ TODO-TEAM2-REACT-APP/
 
 - Overdue highlighting
 
-### ✔ Sorting & Filtering
+###  Sorting & Filtering
 
 - Sort tasks (priority or due date)
 
 - Filter tasks (priority or past/today/upcoming)
 
-### ✔ Responsive Sidebar Navigation
+###  Responsive Sidebar Navigation
 
 - Hamburger menu
 
@@ -146,7 +133,7 @@ TODO-TEAM2-REACT-APP/
 
 - Logout button
 
-### ✔ Persistent Storage
+###  Persistent Storage
 
 - Data stored using ``` localStorage ```
 
@@ -154,7 +141,7 @@ TODO-TEAM2-REACT-APP/
 
 ---
 
-# 🔥 Contributing
+#  Contributing
 
 We welcome improvements!
 
@@ -180,7 +167,7 @@ Participate respectfully, provide constructive feedback, and collaborate in good
 
 ---
 
-# 🔥 Acknowledgments
+#  Acknowledgments
 
 Special thanks to:
 
@@ -193,4 +180,4 @@ Open-source community for inspiration
 Team FinishLine for collaboration and perseverance
 
 #
-# 🎉 Thank You for Using FinishLine!
+#  Thank You for Using FinishLine!
