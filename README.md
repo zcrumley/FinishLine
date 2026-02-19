@@ -1,4 +1,4 @@
-
+This is a project I was team lead on for my Software Development class. 
 
 #  FinishLine
 A multi-list, persistent React to-do manager with sorting, filtering, and web-based friendly navigation
